@@ -1,50 +1,86 @@
 # Design System & UI/UX Guidelines
+## Olympus Training System × ITS Integrated Fitness Program
 
-Dokumen ini mendefinisikan identitas visual, komponen UI, prinsip tata letak (*layout*), dan pedoman responsivitas aplikasi.
-
----
-
-## 1. Identitas Visual & Estetika
-
-Aplikasi dirancang dengan estetika modern, bersih, dan profesional:
-- **Pendekatan Tema**: *Dark Mode & Light Mode* konsisten melalui variabel CSS Tailwind.
-- **Palet Warna Netral**:
-  - **Background**: `zinc-950` / `slate-900` (Dark) atau `zinc-50` (Light).
-  - **Surface / Card**: `zinc-900` dengan border halus `zinc-800` (Dark) atau `white` dengan border `zinc-200` (Light).
-  - **Primary Accent**: Warna aksen modern (dapat disesuaikan dengan branding akhir).
-  - **Destructive**: `rose-600` untuk tindakan berbahaya, penghapusan, atau status gagal.
-  - **Success**: `emerald-500` untuk feedback tindakan berhasil.
+Dokumen ini mendefinisikan identitas visual resmi, palet warna, tipografi, komponen data biometrik, serta pedoman tata letak antarmuka (*UI/UX*) untuk sistem OTS-ITS.
 
 ---
 
-## 2. Tipografi & Skala Teks
+## 1. Identitas Visual & Estetika Utama
 
-- **Font Utama Antarmuka**: Sans-Serif Modern (**Inter** atau **Geist Sans**) untuk kejelasan data dan teks antarmuka.
-- **Font Monospace**: (**Geist Mono**) khusus untuk kode referensi, ID numerik unik, dan nominal angka.
-- **Hirarki Ukuran Teks**:
-  - `text-2xl` sampai `text-3xl font-bold`: Judul halaman dan ringkasan metrik utama.
-  - `text-lg font-semibold`: Sub-header atau judul kartu/modal.
-  - `text-sm font-medium`: Label input, tombol, dan sel data tabel.
-  - `text-xs text-muted-foreground`: Keterangan bantuan, timestamp, dan catatan sistem.
+Sistem dirancang dengan estetika **"High-Performance Sport Science Hub"**:
+- **Default Mode**: **Light Mode Bersih** (`bg-slate-50` / `#F8FAFC` dengan kartu `bg-white`).
+- **Dark Mode Support**: Mode gelap berbasis konsol teknologi (`bg-[#0A111E]` dengan kartu `#0F172A`).
+- **Prinsip Tampilan**: Bersih, presisi, berenergi tinggi, dan terstruktur seperti laboratorium performa atletik modern.
 
 ---
 
-## 3. Desain Responsif & Viewport Standards
+## 2. Palet Warna & Token Desain
 
-Aplikasi dirancang untuk mendukung berbagai ukuran layar secara optimal:
-
-| Breakpoint | Target Perangkat | Pendekatan Layout |
+### A. Core Brand Tokens (ITS × Olympus)
+| Token Tailwind / CSS | Nilai Hex / HSL | Peruntukan & Panduan |
 | :--- | :--- | :--- |
-| **Desktop (`lg` / `xl`)** | Layar kerja / Monitor kerja | Layout sidebar tetap (*collapsible*), tabel data komprehensif, multi-kolom dashboard. |
-| **Tablet (`md`)** | iPad / Tablet operasional | Layout fleksibel, navigasi adaptif, form dialog modal. |
-| **Mobile (`sm` / default)** | Smartphone pengguna | **Mobile-First Layout**: Bottom navigation atau drawer menu, tombol berukuran sentuh nyaman (*min 44px*), kartu bertumpuk (*stacked cards*). |
+| `primary` / `brand.navy` | `#012A60` (`214 98% 19%`) | **Warna Utama (ITS Deep Navy)**. Digunakan untuk navbar desktop, tombol aksi utama (*primary button*), judul besar, dan header tabel. |
+| `accent` / `brand.orange` | `#FF5A1F` (`16 100% 56%`) | **Aksen Vitalitas (Olympus Flame Orange)**. Digunakan untuk CTA khusus, badge aktif, indikator denyut nadi, dan skor kesiapan. |
+| `brand.cyan` | `#00A3E0` | **Aksen Sekunder (ITS Cyan)**. Digunakan untuk batas aktif (*active border*), tren grafik positif, dan sorotan metrik. |
+| `background` | `#F8FAFC` (`210 20% 98%`) | Latar belakang kanvas utama aplikasi. |
+| `card` | `#FFFFFF` (`0 0% 100%`) | Permukaan kartu dengan border halus `border-slate-200/80` dan radius sudut `rounded-xl` / `rounded-2xl`. |
+
+### B. Tri-Pillar Program Color System
+Setiap program kebugaran memiliki token warna fungsional:
+```tsx
+// 1. FoundFit Strength (Kekuatan Fungsional)
+className="bg-sky-50 text-sky-800 border-sky-200" // atau text-program-strength-text bg-program-strength-bg
+
+// 2. Zumba Cardio (Kardio Energik)
+className="bg-orange-50 text-orange-800 border-orange-200" // atau text-program-zumba-text bg-program-zumba-bg
+
+// 3. Yoga & Mobility (Fleksibilitas & Pemulihan)
+className="bg-emerald-50 text-emerald-800 border-emerald-200" // atau text-program-yoga-text bg-program-yoga-bg
+```
+
+### C. Indikator Status & Kesehatan Biometrik
+- **Kondisi Baik / Optimal**: `emerald-600` (`#10B981`)
+- **Kondisi Cukup / Sedang**: `amber-500` (`#F59E0B`)
+- **Peringatan / Kelelahan Tinggi / Cedera**: `rose-600` (`#E11D48`)
 
 ---
 
-## 4. Standar Komponen `shadcn/ui`
+## 3. Tipografi & Representasi Data
 
-Gunakan pustaka komponen resmi `shadcn/ui` berbasis Tailwind CSS dan Radix Primitives:
-- **Dialog & Sheet**: Gunakan `Sheet` (drawer samping) untuk konteks navigasi mobile, dan `Dialog` untuk konfirmasi atau formulir di desktop.
-- **Table**: Tabel data wajib mendukung state pencarian, filter status, dan pagination yang efisien.
-- **Badge**: Menampilkan status dengan indikator warna semantik yang konsisten.
-- **Toast Notifications (`Sonner`)**: Memberikan umpan balik langsung (sukses, peringatan, atau error) pada setiap tindakan pengguna.
+1. **Antarmuka Utama (Sans-Serif)**:
+   - Gunakan **Inter** atau **Plus Jakarta Sans**.
+   - Judul Halaman: `text-2xl` sampai `text-3xl font-bold tracking-tight text-brand-navy`.
+   - Sub-label & Body: `text-sm font-medium text-slate-600`.
+2. **Metrik Biometrik & Telemetri (Monospace / Tabular)**:
+   - Gunakan `font-mono tabular-nums` untuk semua angka telemetri agar tidak bergeser (*jitter-free*).
+   - Format:
+     - $VO_2max$: `44.8 ml/kg/min`
+     - Kekuatan Relatif: `1.68`
+     - Persentase Lemak Tubuh: `16.9%`
+     - Target Nutrisi: `2.100 kkal (P: 30%, K: 50%, L: 20%)`
+
+---
+
+## 4. Standar Komponen & Anatomi Kartu
+
+- **Radius Sudut (*Border Radius*)**:
+  - Kartu Standar: `rounded-xl` (`0.75rem`).
+  - Kartu Hero / Ringkasan Skor Kesiapan: `rounded-2xl` (`1rem`).
+  - Tombol & Input: `rounded-lg` (`0.5rem`).
+- **Elevasi & Border**:
+  - Hindari drop-shadow hitam pekat yang berlebihan.
+  - Gunakan `shadow-sm hover:shadow-md transition-shadow` dikombinasikan dengan `border border-slate-200/80`.
+- **Komponen Khas Sport Science**:
+  - **Readiness Score Ring**: Lingkaran skor kesiapan (skala 0–100%) dengan badge predikat (*Baik, Cukup, Waspada*).
+  - **Daily Wellness Sliders**: Slider 1–7 untuk *Fatigue*, *Stress*, *Motivation*, dan *Soreness*.
+  - **QR Code Attendance Pass**: Akses instan pada layar utama member untuk presensi kelas.
+
+---
+
+## 5. Viewport & Responsivitas Antarmuka
+
+| Role | Viewport Utama | Pola Antarmuka |
+| :--- | :--- | :--- |
+| **Member** | **Mobile-First (`< 768px`)** | Navigasi bawah (*bottom bar*) atau drawer, kartu vertikal bertumpuk, kartu kelas hari ini, dan akses presensi cepat 1 sentuhan. |
+| **Coach** | **Tablet & Desktop (`md` / `lg`)** | Matriks input data cepat (pengujian fisik massal), daftar presensi kelas, penanda riwayat medis atlet. |
+| **Superadmin** | **Desktop (`xl`)** | Sidebar statis, pusat komando analitik, utilisasi fasilitas gym, dan tren kebugaran sivitas akademika ITS. |

@@ -43,6 +43,42 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        brand: {
+          navy: {
+            DEFAULT: "#012A60",
+            dark: "#0A1D37",
+            light: "#003B73",
+          },
+          orange: {
+            DEFAULT: "#FF5A1F",
+            hover: "#E04810",
+            light: "#FFF0EB",
+          },
+          cyan: {
+            DEFAULT: "#00A3E0",
+            light: "#E0F7FE",
+          },
+        },
+        program: {
+          strength: {
+            DEFAULT: "#0284C7",
+            bg: "#F0F9FF",
+            border: "#BAE6FD",
+            text: "#0369A1",
+          },
+          zumba: {
+            DEFAULT: "#EA580C",
+            bg: "#FFF7ED",
+            border: "#FFEDD5",
+            text: "#C2410C",
+          },
+          yoga: {
+            DEFAULT: "#10B981",
+            bg: "#ECFDF5",
+            border: "#A7F3D0",
+            text: "#047857",
+          },
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
