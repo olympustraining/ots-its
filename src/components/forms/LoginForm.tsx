@@ -42,23 +42,23 @@ export function LoginForm() {
   }
 
   return (
-    <div className="w-full space-y-4">
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+    <div className="w-full space-y-2.5">
+      <form onSubmit={handleSubmit} className="space-y-2.5">
         {errorMessage && (
-          <div className="flex items-start gap-3 p-3.5 text-sm rounded-xl bg-rose-50 border border-rose-200 text-rose-700 animate-in fade-in">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-500" />
-            <span className="font-medium text-xs leading-relaxed">{errorMessage}</span>
+          <div className="flex items-start gap-2.5 p-2.5 text-xs rounded-xl bg-rose-50 border border-rose-200 text-rose-700 animate-in fade-in">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+            <span className="font-medium text-xs leading-snug">{errorMessage}</span>
           </div>
         )}
 
         {/* Input Identifier */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-800">
+        <div className="space-y-1">
+          <label className="text-[11px] font-medium text-slate-700">
             Nomor WhatsApp, Username, atau Email
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-              <User className="w-4 h-4" />
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <User className="w-3.5 h-3.5" />
             </div>
             <input
               type="text"
@@ -66,28 +66,28 @@ export function LoginForm() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="081234567890 atau username"
-              className="w-full pl-10 pr-4 py-3 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
+              className="w-full pl-9 pr-3.5 py-2.5 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
             />
           </div>
         </div>
 
         {/* Input Password */}
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-medium text-slate-800">
+            <label className="text-[11px] font-medium text-slate-700">
               Kata Sandi
             </label>
             <button
               type="button"
               onClick={() => setShowHelpModal(true)}
-              className="text-xs font-medium text-brand-navy hover:underline transition-colors"
+              className="text-[11px] font-medium text-brand-navy hover:underline transition-colors"
             >
               Lupa sandi?
             </button>
           </div>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-              <Lock className="w-4 h-4" />
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <Lock className="w-3.5 h-3.5" />
             </div>
             <input
               type={showPassword ? "text" : "password"}
@@ -95,29 +95,29 @@ export function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Masukkan kata sandi"
-              className="w-full pl-10 pr-10 py-3 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
+              className="w-full pl-9 pr-9 py-2.5 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
               aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
             >
-              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
 
         {/* Checkbox Remember Me */}
-        <div className="flex items-center justify-between text-xs pt-0.5">
-          <label className="flex items-center gap-2 text-slate-700 cursor-pointer select-none">
+        <div className="flex items-center justify-between text-xs pt-0">
+          <label className="flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-4 h-4 rounded border-slate-300 text-brand-navy focus:ring-brand-navy/20 accent-[#012A60]"
+              className="w-3.5 h-3.5 rounded border-slate-300 text-brand-navy focus:ring-brand-navy/20 accent-[#012A60]"
             />
-            <span className="font-normal text-slate-700">Ingat saya 30 hari</span>
+            <span className="text-[11px] text-slate-600">Ingat saya 30 hari</span>
           </label>
         </div>
 
@@ -125,24 +125,24 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 px-5 rounded-xl bg-[#012A60] hover:bg-[#003B73] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow active:scale-[0.99] mt-2 group"
+          className="w-full py-2.5 px-4 rounded-xl bg-[#012A60] hover:bg-[#003B73] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs hover:shadow active:scale-[0.99] mt-1 group"
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
               <span>Memverifikasi Akun...</span>
             </>
           ) : (
             <>
               <span>Masuk ke Sistem</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </>
           )}
         </button>
       </form>
 
       {/* Footer Minimalist Link */}
-      <div className="pt-3 text-center text-xs text-slate-600">
+      <div className="pt-1.5 text-center text-xs text-slate-500">
         <span>Belum terdaftar? </span>
         <button
           type="button"

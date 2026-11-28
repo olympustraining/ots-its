@@ -19,17 +19,16 @@ export function LoginView() {
           sizes="100vw"
         />
 
-        {/* Seamless Luminous Light-Mode Gradient: Memudar secara lembut dari foto atlet di atas ke putih bersih di area form */}
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/85 via-50% to-transparent" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-white/90" />
+        {/* Luminous Light-Mode Gradient: Memudar secara lembut di 40% terbawah agar tubuh dan wajah atlet tampak jelas di bagian atas */}
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/95 via-35% to-transparent" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-white/90" />
       </div>
 
       {/* ========================================================================= */}
       {/* 2. TOP HEADER: MINIMALIST LOGOS (Tanpa Background Badge & Tanpa Switcher)  */}
       {/* ========================================================================= */}
-      <header className="w-full px-5 sm:px-8 py-5 sm:py-6 z-20">
+      <header className="w-full px-5 sm:px-8 py-3.5 sm:py-5 z-20">
         <div className="max-w-md md:max-w-7xl mx-auto flex items-center justify-between">
-          {/* Logo ITS & Olympus MURNI tanpa background badge kotak pembungkus */}
           <DualBrandLogo
             size="md"
             href="/"
@@ -39,26 +38,26 @@ export function LoginView() {
       </header>
 
       {/* ========================================================================= */}
-      {/* 3. MAIN CONTENT: MINIMALIST FRAMELESS FLOATING FORM                       */}
+      {/* 3. MAIN CONTENT: COMPACT FRAMELESS FORM (Tidak naik terlalu tinggi)        */}
       {/* ========================================================================= */}
-      <main className="flex-1 flex flex-col justify-end md:justify-center items-center md:items-end px-5 sm:px-8 md:px-12 lg:px-20 py-6 sm:py-10 z-10 max-w-7xl mx-auto w-full">
+      <main className="flex-1 flex flex-col justify-end md:justify-center items-center md:items-end px-5 sm:px-8 md:px-12 lg:px-20 pb-2 sm:pb-6 z-10 max-w-7xl mx-auto w-full">
         
-        <div className="w-full max-w-md space-y-5">
+        <div className="w-full max-w-md space-y-3">
           
-          {/* Welcome Headline persis referensi pengguna */}
-          <div className="space-y-1">
-            <p className="text-sm font-normal text-slate-600">
+          {/* Welcome Headline dengan nama resmi: ITS Integrated Fitness Program */}
+          <div className="space-y-0.5">
+            <p className="text-xs font-medium text-slate-500">
               Selamat datang di
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#012A60] leading-tight">
-              ITS Fitness Hub
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#012A60] leading-snug">
+              ITS Integrated Fitness Program
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-0.5">
+            <p className="text-xs text-slate-600 leading-normal">
               Program kebugaran terintegrasi berbasis sains olahraga.
             </p>
           </div>
 
-          {/* Form Masuk Minimalis (Frameless tanpa boks kerangka) */}
+          {/* Form Masuk Minimalis & Kompak */}
           <LoginForm />
 
         </div>
@@ -66,9 +65,9 @@ export function LoginView() {
       </main>
 
       {/* ========================================================================= */}
-      {/* 4. MINIMALIST FOOTER                                                      */}
+      {/* 4. MINIMALIST COMPACT FOOTER                                              */}
       {/* ========================================================================= */}
-      <footer className="w-full py-4 px-6 text-center text-xs text-slate-500 z-10">
+      <footer className="w-full py-2.5 px-6 text-center text-[10px] text-slate-400 z-10">
         <p>
           &copy; {new Date().getFullYear()} OTS-ITS &bull; Institut Teknologi Sepuluh Nopember
         </p>
