@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { LoginForm } from "@/components/forms/LoginForm";
 import { DualBrandLogo } from "@/components/brand/DualBrandLogo";
-import { Sparkles, Dumbbell, Activity, ShieldCheck } from "lucide-react";
 
 export function LoginView() {
   const [athleteGender, setAthleteGender] = useState<"male" | "female">("male");
@@ -14,7 +13,7 @@ export function LoginView() {
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden selection:bg-brand-navy selection:text-white">
       
       {/* ========================================================================= */}
-      {/* 1. FULL GAMBAR BACKGROUND (Menyeluruh 100vw x 100vh di Desktop & Mobile)  */}
+      {/* 1. FULL-BLEED ATHLETE BACKGROUND (100vw x 100vh di Desktop & Mobile)     */}
       {/* ========================================================================= */}
       <div className="fixed inset-0 w-full h-full -z-10 select-none overflow-hidden">
         <Image
@@ -22,95 +21,78 @@ export function LoginView() {
           alt="Athlete ITS Integrated Fitness Program"
           fill
           priority
-          className="object-cover object-top md:object-center filter brightness-[0.98] contrast-[1.03] transition-all duration-700 ease-out"
+          className="object-cover object-top md:object-center filter brightness-[1.0] contrast-[1.02] transition-all duration-700 ease-out"
           sizes="100vw"
         />
 
-        {/* 
-          Light Mode Luminous Overlay:
-          Foto atlet tampil penuh di seluruh layar.
-          Lapisan gradien terang transparan (via-50%) menjaga foto tetap terlihat jelas di seluruh layar,
-          sekaligus memberikan keterbacaan teks dan formulir (Clean Light Mode) yang sempurna di bagian bawah/kanan.
-        */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-50/98 via-slate-50/80 via-45% to-slate-50/20" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-slate-50/40 to-slate-50/90" />
+        {/* Seamless Luminous Light-Mode Gradient: Memudar secara lembut dari foto atlet di atas ke putih bersih di area form */}
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/85 via-50% to-transparent" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-white/90" />
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. TOP HEADER (Logo Dual-Brand & Gender Switcher Floating)               */}
+      {/* 2. TOP HEADER: MINIMALIST LOGOS (Tanpa Background Badge) & SWITCHER        */}
       {/* ========================================================================= */}
-      <header className="w-full px-4 sm:px-8 py-4 sm:py-5 z-20">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <header className="w-full px-5 sm:px-8 py-5 sm:py-6 z-20">
+        <div className="max-w-md md:max-w-7xl mx-auto flex items-center justify-between">
           
-          {/* Logo ITS & Olympus dengan Glass Backing Elegan */}
+          {/* Logo ITS & Olympus MURNI tanpa background badge kotak pembungkus */}
           <DualBrandLogo
             size="md"
             href="/"
             variant="light"
-            className="bg-white/85 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-sm border border-white/60"
           />
 
-          <div className="flex items-center gap-2.5">
-            {/* Switcher Foto Atlet: Pria / Wanita */}
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/85 backdrop-blur-md border border-white/60 text-xs font-bold text-slate-800 shadow-sm">
-              <button
-                type="button"
-                onClick={() => setAthleteGender("male")}
-                className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
-                  athleteGender === "male"
-                    ? "bg-brand-navy text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <Dumbbell className="w-3.5 h-3.5" />
-                <span>Pria</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAthleteGender("female")}
-                className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
-                  athleteGender === "female"
-                    ? "bg-brand-navy text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <Activity className="w-3.5 h-3.5" />
-                <span>Wanita</span>
-              </button>
-            </div>
-
-            {/* Slogan Pill Badge */}
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/85 backdrop-blur-md text-brand-navy border border-white/60 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#0284C7]" />
-              <span>Exercise is Medicine</span>
-            </div>
+          {/* Minimalist Switcher Pria / Wanita */}
+          <div className="inline-flex items-center p-0.5 rounded-full bg-slate-200/60 backdrop-blur-sm text-xs font-medium text-slate-700">
+            <button
+              type="button"
+              onClick={() => setAthleteGender("male")}
+              className={`px-3 py-1 rounded-full transition-all ${
+                athleteGender === "male"
+                  ? "bg-white text-[#012A60] font-bold shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Pria
+            </button>
+            <button
+              type="button"
+              onClick={() => setAthleteGender("female")}
+              className={`px-3 py-1 rounded-full transition-all ${
+                athleteGender === "female"
+                  ? "bg-white text-[#012A60] font-bold shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Wanita
+            </button>
           </div>
 
         </div>
       </header>
 
       {/* ========================================================================= */}
-      {/* 3. MAIN CONTENT: FRAMELESS FLOATING FORM OVER FULL BACKGROUND             */}
+      {/* 3. MAIN CONTENT: MINIMALIST FRAMELESS FLOATING FORM                       */}
       {/* ========================================================================= */}
-      <main className="flex-1 flex flex-col justify-end md:justify-center items-center md:items-end px-4 sm:px-8 md:px-12 lg:px-20 py-6 sm:py-10 z-10 max-w-7xl mx-auto w-full">
+      <main className="flex-1 flex flex-col justify-end md:justify-center items-center md:items-end px-5 sm:px-8 md:px-12 lg:px-20 py-6 sm:py-10 z-10 max-w-7xl mx-auto w-full">
         
-        {/* Kontainer Form Frameless (Tanpa Kotak Kerangka) */}
         <div className="w-full max-w-md space-y-5">
           
-          {/* Welcome Headline (Persis gaya RevoFit dalam Clean Light Mode) */}
+          {/* Welcome Headline persis referensi pengguna */}
           <div className="space-y-1">
-            <p className="text-xs font-bold text-slate-600 tracking-wider uppercase drop-shadow-xs">
-              Welcome to
+            <p className="text-sm font-normal text-slate-600">
+              Selamat datang di
             </p>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-brand-navy leading-tight drop-shadow-xs">
-              ITS <span className="bg-gradient-to-r from-brand-navy via-[#003B73] to-[#0284C7] bg-clip-text text-transparent">Fitness Hub</span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#012A60] leading-tight">
+              ITS Fitness Hub
             </h1>
-            <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed drop-shadow-xs">
-              Program kebugaran terintegrasi berbasis sains olahraga kolaborasi ITS &times; Olympus Training.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-0.5">
+              Program kebugaran terintegrasi berbasis sains olahraga.
             </p>
           </div>
 
-          {/* Form Masuk (Menempel langsung di latar, input putih floating dengan border halus) */}
+          {/* Form Masuk Minimalis (Frameless tanpa boks kerangka) */}
           <LoginForm />
 
         </div>
@@ -120,9 +102,9 @@ export function LoginView() {
       {/* ========================================================================= */}
       {/* 4. MINIMALIST FOOTER                                                      */}
       {/* ========================================================================= */}
-      <footer className="w-full py-3 px-6 text-center text-[11px] text-slate-600 z-10 drop-shadow-xs">
+      <footer className="w-full py-4 px-6 text-center text-xs text-slate-500 z-10">
         <p>
-          Kolaborasi Resmi Institut Teknologi Sepuluh Nopember &bull; &copy; {new Date().getFullYear()} OTS-ITS
+          &copy; {new Date().getFullYear()} OTS-ITS &bull; Institut Teknologi Sepuluh Nopember
         </p>
       </footer>
 
