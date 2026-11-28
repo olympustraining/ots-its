@@ -1,0 +1,50 @@
+services:
+  # Database PostgreSQL Lokal
+  postgres:
+    image: postgres:16-alpine
+    container_name: gym_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: system_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d system_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app_network
+
+  # Web Application (Opsional jika ingin menjalankan app via Docker)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gym_web_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/system_db?schema=public"
+      AUTH_SECRET: "development-secret-key-32-chars-long-minimum-secure"
+      NODE_ENV: "production"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network
+    profiles:
+      - full # Hanya dijalankan jika dipanggil dengan `docker compose --profile full up`
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge
