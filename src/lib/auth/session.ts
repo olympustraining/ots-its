@@ -7,11 +7,15 @@ const SECRET_KEY = new TextEncoder().encode(
 
 const SESSION_COOKIE_NAME = "ots_session_token";
 
+export type UserRole = "SUPERADMIN" | "COACH" | "MEMBER";
+
 export interface SessionPayload {
   userId: string;
+  role: UserRole;
   username: string | null;
   phone: string | null;
   email: string | null;
+  namaLengkap?: string | null;
 }
 
 export async function signSessionToken(payload: SessionPayload, durationDays = 7): Promise<string> {

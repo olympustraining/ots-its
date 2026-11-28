@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { detectIdentifier, normalizePhoneNumber } from "@/lib/auth/identifier";
-import { signSessionToken, verifySessionToken } from "@/lib/auth/session";
+import { signSessionToken, verifySessionToken, type SessionPayload } from "@/lib/auth/session";
 import { loginSchema } from "@/lib/auth/schema";
 
 describe("Modul Autentikasi (Auth Core)", () => {
@@ -41,13 +41,15 @@ describe("Modul Autentikasi (Auth Core)", () => {
     });
   });
 
-  describe("Manajemen Token Sesi (Jose JWT)", () => {
-    it("harus membuat dan memverifikasi token sesi valid", async () => {
-      const mockPayload = {
+  describe("Manajemen Token Sesi (Jose JWT) dengan Role", () => {
+    it("harus membuat dan memverifikasi token sesi valid dengan Role", async () => {
+      const mockPayload: SessionPayload = {
         userId: "user-123",
+        role: "SUPERADMIN",
         username: "budi_santoso",
         phone: "628123456789",
         email: "budi@gmail.com",
+        namaLengkap: "Budi Santoso",
       };
 
       const token = await signSessionToken(mockPayload, 7);
@@ -56,7 +58,9 @@ describe("Modul Autentikasi (Auth Core)", () => {
       const decoded = await verifySessionToken(token);
       expect(decoded).not.toBeNull();
       expect(decoded?.userId).toBe(mockPayload.userId);
+      expect(decoded?.role).toBe("SUPERADMIN");
       expect(decoded?.username).toBe(mockPayload.username);
+      expect(decoded?.namaLengkap).toBe("Budi Santoso");
     });
 
     it("harus menolak token yang rusak atau tidak valid", async () => {

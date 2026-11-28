@@ -8,6 +8,7 @@ Folder `.agents/` adalah sumber kebenaran tunggal (*Single Source of Truth*) men
 
 | Dokumen | Deskripsi & Cakupan |
 | :--- | :--- |
+| [USER_AUTH_MODULE.md](file:///Users/mac/Workspace/Olympus/OTS-ITS/.agents/USER_AUTH_MODULE.md) | Panduan lengkap modul User & Auth: Kamus data tabel `users` & `profiles`, 3 Role (`SUPERADMIN`, `COACH`, `MEMBER`), checklist riwayat medis, alur sesi, dan contoh kode pengembang. |
 | [ARCHITECTURE.md](file:///Users/mac/Workspace/Olympus/OTS-ITS/.agents/ARCHITECTURE.md) | Blueprint arsitektur teknis: Next.js App Router, Prisma ORM, PostgreSQL, Supabase Storage, pemisahan Server vs Client Components, dan alur Server Actions. |
 | [STANDARDS.md](file:///Users/mac/Workspace/Olympus/OTS-ITS/.agents/STANDARDS.md) | Standar coding TypeScript ketat, konvensi penamaan, struktur direktori proyek, pola penanganan error (*Error Handling*), dan format komit. |
 | [DESIGN_SYSTEM.md](file:///Users/mac/Workspace/Olympus/OTS-ITS/.agents/DESIGN_SYSTEM.md) | Pedoman UI/UX, tema warna modern, konfigurasi `shadcn/ui` + Tailwind CSS, tipografi, dan responsivitas multi-device (Desktop, Tablet, Mobile). |

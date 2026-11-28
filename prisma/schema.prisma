@@ -8,20 +8,68 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Model Akun Utama (Mendukung login via WhatsApp/Phone, Username, atau Email)
+// 3 Role Utama Sistem
+enum Role {
+  SUPERADMIN
+  COACH
+  MEMBER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+// Model Akun Utama (Kredensial & Autentikasi)
 model User {
   id           String    @id @default(uuid())
   username     String?   @unique
   phone        String?   @unique // Nomor WhatsApp / HP
   email        String?   @unique // Opsional
   passwordHash String    @map("password_hash")
+  role         Role      @default(MEMBER)
   isActive     Boolean   @default(true) @map("is_active")
   createdAt    DateTime  @default(now()) @map("created_at")
   updatedAt    DateTime  @updatedAt @map("updated_at")
 
+  profile      Profile?
   auditLogs    AuditLog[]
 
   @@map("users")
+}
+
+// Profil Lengkap Pengguna (Identitas, Kontak Darurat, Data Fisik & Riwayat Medis)
+model Profile {
+  id                    String    @id @default(uuid())
+  userId                String    @unique @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // 1. Identitas Utama
+  namaLengkap           String    @map("nama_lengkap")
+  namaPanggilan         String?   @map("nama_panggilan")
+  gender                Gender?
+  tanggalLahir          DateTime? @map("tanggal_lahir")
+  tempatLahir           String?   @map("tempat_lahir")
+  fotoUrl               String?   @map("foto_url")
+
+  // 2. Kontak Darurat (Emergency Contact)
+  namaKontakDarurat     String?   @map("nama_kontak_darurat")
+  hubunganKontakDarurat String?   @map("hubungan_kontak_darurat")
+  nomorKontakDarurat    String?   @map("nomor_kontak_darurat")
+
+  // 3. Data Fisik Dasar
+  tinggiBadan           Float?    @map("tinggi_badan") // dalam cm
+  beratBadan            Float?    @map("berat_badan")  // dalam kg
+  golonganDarah         String?   @map("golongan_darah")
+
+  // 4. Riwayat Medis & Kesehatan (Kategori Centang / Tags)
+  kondisiMedis          String[]  @default([]) @map("kondisi_medis") // Array tag medis (misal: ASMA, HIPERTENSI, CEDERA_LUTUT)
+  catatanMedis          String?   @map("catatan_medis") // Catatan tambahan / catatan dokter bebas
+
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@map("profiles")
 }
 
 // Log Aktivitas Sistem

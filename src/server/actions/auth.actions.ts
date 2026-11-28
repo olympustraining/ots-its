@@ -25,25 +25,29 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
   const { type, value } = detectIdentifier(identifier);
 
   try {
-    // 1. Cari user berdasarkan identifier yang terdeteksi
+    // 1. Cari user beserta profilnya berdasarkan identifier yang terdeteksi
     let user = null;
+    const includeProfile = { profile: true };
+
     if (type === "PHONE") {
-      // Cek phone dalam format standard 628... atau 08...
       user = await prisma.user.findFirst({
         where: {
           OR: [
             { phone: value },
-            { phone: "0" + value.slice(2) }, // format 08...
+            { phone: "0" + value.slice(2) },
           ],
         },
+        include: includeProfile,
       });
     } else if (type === "EMAIL") {
       user = await prisma.user.findUnique({
         where: { email: value },
+        include: includeProfile,
       });
     } else {
       user = await prisma.user.findUnique({
         where: { username: value },
+        include: includeProfile,
       });
     }
 
@@ -83,13 +87,15 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
       };
     }
 
-    // 4. Buat Sesi Cookie Aman
+    // 4. Buat Sesi Cookie Aman dengan Role
     await createSession(
       {
         userId: user.id,
+        role: user.role,
         username: user.username,
         phone: user.phone,
         email: user.email,
+        namaLengkap: user.profile?.namaLengkap || null,
       },
       rememberMe
     );
@@ -99,13 +105,13 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
       data: {
         userId: user.id,
         action: "USER_LOGIN_SUCCESS",
-        details: `Login berhasil via ${type}`,
+        details: `Login berhasil via ${type} dengan role ${user.role}`,
       },
     });
 
     logger.info("Pengguna berhasil login", {
       context: "AUTH_LOGIN",
-      data: { userId: user.id, username: user.username },
+      data: { userId: user.id, username: user.username, role: user.role },
     });
 
     return { success: true };
