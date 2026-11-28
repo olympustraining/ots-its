@@ -4,24 +4,27 @@ import { DualBrandLogo } from "@/components/brand/DualBrandLogo";
 
 export function LoginView() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden selection:bg-brand-navy selection:text-white">
+    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-white selection:bg-brand-navy selection:text-white">
       
       {/* ========================================================================= */}
-      {/* 1. FULL-BLEED ATHLETE BACKGROUND (100vw x 100vh Pria Saja)                */}
+      {/* 1. ATHLETE BACKGROUND (Responsif: Full-bleed Mobile, Proporsional Desktop)*/}
       {/* ========================================================================= */}
-      <div className="fixed inset-0 w-full h-full -z-10 select-none overflow-hidden">
+      <div className="fixed inset-y-0 left-0 w-full md:w-3/5 lg:w-1/2 xl:w-7/12 -z-10 select-none overflow-hidden">
         <Image
           src="/images/hero/hero-male.webp"
           alt="Athlete ITS Integrated Fitness Program"
           fill
           priority
-          className="object-cover object-top md:object-center filter brightness-[1.0] contrast-[1.02]"
-          sizes="100vw"
+          className="object-cover object-top filter brightness-[1.0] contrast-[1.02]"
+          sizes="(min-width: 1024px) 50vw, (min-width: 768px) 60vw, 100vw"
         />
 
-        {/* Luminous Light-Mode Gradient: Memudar secara lembut di 40% terbawah agar tubuh dan wajah atlet tampak jelas di bagian atas */}
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/95 via-35% to-transparent" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-white/90" />
+        {/* Mobile Fade: Memudar di 35% terbawah agar teks form mobile terbaca jelas */}
+        <div className="md:hidden absolute inset-0 bg-gradient-to-t from-white via-white/95 via-35% to-transparent" />
+
+        {/* Desktop & Tablet Fade: Memudar halus ke arah kanan (area formulir) dan bawah */}
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-white/50 via-55% to-white" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-white via-transparent via-15% to-transparent" />
       </div>
 
       {/* ========================================================================= */}
