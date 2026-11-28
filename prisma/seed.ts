@@ -1,4 +1,4 @@
-import { PrismaClient, Role, Gender } from "@prisma/client";
+import { PrismaClient, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("🌱 Memulai proses seeding database...");
 
-  // Seed default Superadmin
+  // Seed default Superadmin (Staf: Cukup di tabel User saja, tidak butuh MemberProfile)
   const defaultUsername = "administrator";
   const defaultPhone = "081234567890";
   const defaultEmail = "admin@system.local";
@@ -21,63 +21,37 @@ async function main() {
         { email: defaultEmail },
       ],
     },
-    include: { profile: true },
   });
 
   if (!existingUser) {
     const user = await prisma.user.create({
       data: {
+        name: "Super Administrator",
         username: defaultUsername,
         phone: defaultPhone,
         email: defaultEmail,
         passwordHash,
         role: Role.SUPERADMIN,
         isActive: true,
-        profile: {
-          create: {
-            namaLengkap: "Super Administrator Olympus",
-            namaPanggilan: "Admin",
-            gender: Gender.MALE,
-            namaKontakDarurat: "Internal Support",
-            hubunganKontakDarurat: "Tim Operasional",
-            nomorKontakDarurat: "081234567899",
-            kondisiMedis: [],
-          },
-        },
       },
     });
 
-    console.log(`✅ Akun Superadmin default dan Profil berhasil dibuat:`);
+    console.log(`✅ Akun Superadmin default berhasil dibuat (tanpa MemberProfile):`);
+    console.log(`   - Name    : ${user.name}`);
     console.log(`   - Role    : ${user.role}`);
     console.log(`   - Username: ${user.username}`);
     console.log(`   - Phone   : ${user.phone}`);
     console.log(`   - Password: ${plainPassword}`);
   } else {
-    // Pastikan role diset SUPERADMIN jika sebelumnya default
+    // Sinkronkan nama dan role Superadmin
     await prisma.user.update({
       where: { id: existingUser.id },
       data: {
+        name: "Super Administrator",
         role: Role.SUPERADMIN,
       },
     });
-
-    // Pastikan profil dibuat jika belum ada
-    if (!existingUser.profile) {
-      await prisma.profile.create({
-        data: {
-          userId: existingUser.id,
-          namaLengkap: "Super Administrator Olympus",
-          namaPanggilan: "Admin",
-          gender: Gender.MALE,
-          namaKontakDarurat: "Internal Support",
-          hubunganKontakDarurat: "Tim Operasional",
-          nomorKontakDarurat: "081234567899",
-          kondisiMedis: [],
-        },
-      });
-      console.log("✅ Profil akun Superadmin berhasil dilengkapi.");
-    }
-    console.log("ℹ️  Akun Superadmin sudah ada dan disinkronkan.");
+    console.log("ℹ️  Akun Superadmin disinkronkan ke role SUPERADMIN dengan nama 'Super Administrator'.");
   }
 
   console.log("🌿 Seeding database selesai!");

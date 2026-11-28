@@ -25,9 +25,9 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
   const { type, value } = detectIdentifier(identifier);
 
   try {
-    // 1. Cari user beserta profilnya berdasarkan identifier yang terdeteksi
+    // 1. Cari user beserta memberProfile-nya (jika ada)
     let user = null;
-    const includeProfile = { profile: true };
+    const includeMemberProfile = { memberProfile: true };
 
     if (type === "PHONE") {
       user = await prisma.user.findFirst({
@@ -37,17 +37,17 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
             { phone: "0" + value.slice(2) },
           ],
         },
-        include: includeProfile,
+        include: includeMemberProfile,
       });
     } else if (type === "EMAIL") {
       user = await prisma.user.findUnique({
         where: { email: value },
-        include: includeProfile,
+        include: includeMemberProfile,
       });
     } else {
       user = await prisma.user.findUnique({
         where: { username: value },
-        include: includeProfile,
+        include: includeMemberProfile,
       });
     }
 
@@ -87,7 +87,10 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
       };
     }
 
-    // 4. Buat Sesi Cookie Aman dengan Role
+    // 4. Tentukan nama tampilan: MemberProfile.namaLengkap (jika member) atau User.name / username (jika admin/coach)
+    const displayName = user.memberProfile?.namaLengkap || user.name || user.username;
+
+    // 5. Buat Sesi Cookie Aman dengan Role
     await createSession(
       {
         userId: user.id,
@@ -95,12 +98,12 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
         username: user.username,
         phone: user.phone,
         email: user.email,
-        namaLengkap: user.profile?.namaLengkap || null,
+        namaLengkap: displayName,
       },
       rememberMe
     );
 
-    // 5. Catat Audit Log
+    // 6. Catat Audit Log
     await prisma.auditLog.create({
       data: {
         userId: user.id,

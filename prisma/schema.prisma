@@ -20,31 +20,33 @@ enum Gender {
   FEMALE
 }
 
-// Model Akun Utama (Kredensial & Autentikasi)
+// Model Akun Utama (Kredensial & Autentikasi untuk Semua Role)
 model User {
-  id           String    @id @default(uuid())
-  username     String?   @unique
-  phone        String?   @unique // Nomor WhatsApp / HP
-  email        String?   @unique // Opsional
-  passwordHash String    @map("password_hash")
-  role         Role      @default(MEMBER)
-  isActive     Boolean   @default(true) @map("is_active")
-  createdAt    DateTime  @default(now()) @map("created_at")
-  updatedAt    DateTime  @updatedAt @map("updated_at")
+  id            String         @id @default(uuid())
+  name          String?        // Nama tampilan umum (misal: "Super Administrator", "Coach Alex", dll)
+  username      String?        @unique
+  phone         String?        @unique // Nomor WhatsApp / HP
+  email         String?        @unique // Opsional
+  passwordHash  String         @map("password_hash")
+  role          Role           @default(MEMBER)
+  isActive      Boolean        @default(true) @map("is_active")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
 
-  profile      Profile?
-  auditLogs    AuditLog[]
+  // Relasi Profil KHUSUS untuk role MEMBER
+  memberProfile MemberProfile?
+  auditLogs     AuditLog[]
 
   @@map("users")
 }
 
-// Profil Lengkap Pengguna (Identitas, Kontak Darurat, Data Fisik & Riwayat Medis)
-model Profile {
+// Profil KHUSUS MEMBER: Data fisik, riwayat medis, dan kontak darurat
+model MemberProfile {
   id                    String    @id @default(uuid())
   userId                String    @unique @map("user_id")
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  // 1. Identitas Utama
+  // 1. Identitas Lengkap Member
   namaLengkap           String    @map("nama_lengkap")
   namaPanggilan         String?   @map("nama_panggilan")
   gender                Gender?
@@ -69,7 +71,7 @@ model Profile {
   createdAt             DateTime  @default(now()) @map("created_at")
   updatedAt             DateTime  @updatedAt @map("updated_at")
 
-  @@map("profiles")
+  @@map("member_profiles")
 }
 
 // Log Aktivitas Sistem
