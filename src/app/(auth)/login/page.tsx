@@ -1,5 +1,6 @@
 import { LoginForm } from "@/components/forms/LoginForm";
-import { Activity, ShieldCheck, HeartPulse, Dumbbell, Sparkles } from "lucide-react";
+import { DualBrandLogo } from "@/components/brand/DualBrandLogo";
+import { Activity, Dumbbell, HeartPulse, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -17,36 +18,10 @@ export default function LoginPage() {
       </div>
 
       {/* Top Header Bar */}
-      <header className="w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md px-6 py-3.5">
+      <header className="w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md px-6 py-3">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
-          {/* Dual Brand Header */}
-          <div className="flex items-center gap-3">
-            {/* ITS Badge */}
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-brand-navy flex items-center justify-center text-white font-black text-xs tracking-tighter">
-                ITS
-              </div>
-              <div className="hidden sm:block text-left">
-                <p className="text-xs font-bold text-brand-navy leading-none">INSTITUT TEKNOLOGI</p>
-                <p className="text-[10px] text-slate-500 font-medium">SEPULUH NOPEMBER</p>
-              </div>
-            </div>
-
-            <div className="h-6 w-px bg-slate-200" />
-
-            {/* Olympus Training Badge */}
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center text-white">
-                <HeartPulse className="w-4 h-4" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-black tracking-tight text-slate-900 leading-none">
-                  OLYMPUS <span className="text-brand-orange">TRAINING</span>
-                </p>
-                <p className="text-[10px] text-slate-500 font-semibold tracking-wider">SPORT SCIENCE</p>
-              </div>
-            </div>
-          </div>
+          {/* Dual Brand Official Logo */}
+          <DualBrandLogo size="md" href="/" />
 
           {/* Slogan Pill */}
           <div className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">
