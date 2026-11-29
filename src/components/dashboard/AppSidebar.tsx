@@ -172,20 +172,20 @@ export function AppSidebar({ role, userName, username, email }: AppSidebarProps)
   return (
     <Sidebar collapsible="icon" className="border-r border-slate-200/80 bg-white">
       {/* ===================================================================== */}
-      {/* 1. SIDEBAR HEADER: LOGO RESMI ITS INTEGRATED FITNESS PROGRAM          */}
+      {/* 1. SIDEBAR HEADER: TINGGI & BORDER PERSIS DENGAN NAVBAR (h-14)        */}
       {/* ===================================================================== */}
-      <SidebarHeader className="p-3.5 border-b border-slate-100">
+      <SidebarHeader className="h-14 p-0 px-3.5 border-b border-slate-200/80 flex flex-row items-center justify-between shrink-0">
         <Link
           href="/dashboard"
-          className="flex items-center px-1 py-1 rounded-md transition-opacity hover:opacity-95"
+          className="flex items-center w-full transition-opacity hover:opacity-95"
         >
           {/* Tampilan saat Sidebar Collapsed (Ikon/Emblem Atletik Dinamis) */}
-          <div className="hidden group-data-[collapsible=icon]:flex items-center justify-center w-full py-0.5">
+          <div className="hidden group-data-[collapsible=icon]:flex items-center justify-center w-full">
             <Image
               src="/images/logos/its-fitness-program-emblem.webp"
               alt="ITS Integrated Fitness Program"
-              width={32}
-              height={32}
+              width={28}
+              height={28}
               className="w-7 h-7 object-contain drop-shadow-xs"
               priority
             />
@@ -196,9 +196,9 @@ export function AppSidebar({ role, userName, username, email }: AppSidebarProps)
             <Image
               src="/images/logos/its-fitness-program-logo.webp"
               alt="ITS Integrated Fitness Program"
-              width={200}
-              height={62}
-              className="h-10 w-auto object-contain drop-shadow-xs"
+              width={180}
+              height={50}
+              className="h-8 w-auto object-contain drop-shadow-xs"
               priority
             />
           </div>
