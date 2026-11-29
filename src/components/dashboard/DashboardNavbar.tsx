@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserRole } from "@/lib/auth/session";
-import { DashboardMobileNav } from "@/components/dashboard/DashboardMobileNav";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Separator } from "@/components/ui/separator";
 import { UserDropdownMenu } from "@/components/dashboard/UserDropdownMenu";
 import { DASHBOARD_NAV_ITEMS } from "@/components/dashboard/navigation-config";
 import { ChevronRight, Home, Activity } from "lucide-react";
@@ -36,17 +37,15 @@ export function DashboardNavbar({
   const currentPageTitle = currentItem?.title || "Dashboard";
 
   return (
-    <header className="sticky top-0 z-20 h-16 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between select-none">
+    <header className="sticky top-0 z-20 h-14 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between select-none">
       {/* ===================================================================== */}
-      {/* 1. LEFT: MOBILE TOGGLE & BREADCRUMBS                                  */}
+      {/* 1. LEFT: OFFICIAL SHADCN SIDEBAR TRIGGER & BREADCRUMBS                */}
       {/* ===================================================================== */}
-      <div className="flex items-center gap-3 sm:gap-4">
-        {/* Mobile Hamburger Drawer */}
-        <DashboardMobileNav
-          role={role}
-          userName={userName}
-          username={username}
-        />
+      <div className="flex items-center gap-3">
+        {/* Official shadcn Sidebar Trigger (Desktop & Mobile) */}
+        <SidebarTrigger className="text-slate-600 hover:text-[#012A60] hover:bg-slate-100 transition-colors -ml-1" />
+
+        <Separator orientation="vertical" className="h-4 bg-slate-200" />
 
         {/* Dynamic Breadcrumbs */}
         <nav
