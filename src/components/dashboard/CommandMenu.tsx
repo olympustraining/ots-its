@@ -58,12 +58,12 @@ export function CommandMenu({ role }: CommandMenuProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="relative flex items-center justify-between w-36 xs:w-48 sm:w-60 md:w-72 lg:w-80 h-8 sm:h-9 px-3 text-xs bg-slate-50/90 hover:bg-slate-100 hover:border-slate-300 border border-slate-200/90 rounded-md transition-colors text-slate-500 shadow-2xs group focus:outline-none focus:ring-2 focus:ring-[#012A60]/20"
+        className="relative flex items-center justify-between w-36 xs:w-48 sm:w-60 md:w-72 lg:w-80 h-9 px-3 text-xs bg-slate-50/80 hover:bg-slate-100/80 hover:border-slate-300 border border-slate-200/80 rounded-lg transition-colors text-slate-500 group focus:outline-none focus:ring-2 focus:ring-[#012A60]/20"
         aria-label="Pencarian cepat (Cmd+K)"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
-          <span className="truncate hidden sm:inline text-slate-400 group-hover:text-slate-600">
+          <Search className="size-3.5 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+          <span className="truncate hidden sm:inline text-slate-400 group-hover:text-slate-600 font-normal">
             Cari menu, atlet, jadwal...
           </span>
           <span className="truncate sm:hidden text-slate-400">
@@ -71,8 +71,8 @@ export function CommandMenu({ role }: CommandMenuProps) {
           </span>
         </div>
 
-        <kbd className="pointer-events-none hidden md:inline-flex h-4 select-none items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 font-mono text-[9px] font-semibold text-slate-500 shadow-xs">
-          <span className="text-[10px]">⌘</span>K
+        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 font-mono text-[10px] font-medium text-slate-400 shadow-2xs">
+          <span>⌘</span>K
         </kbd>
       </button>
 

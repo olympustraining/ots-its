@@ -30,7 +30,7 @@ export function AppSidebar({
       <SidebarBrand href="/dashboard" />
 
       {/* 2. Konten Navigasi Modular: Menu Aktif & Modul Mendatang */}
-      <SidebarContent className="px-2 py-2">
+      <SidebarContent className="px-2">
         <NavMain label="Dashboards" items={MAIN_NAV_ITEMS} />
         <NavSoon label="Segera Hadir" items={SOON_NAV_ITEMS} />
       </SidebarContent>

@@ -20,7 +20,6 @@ import {
   CheckCheck,
   Clock,
   Settings,
-  Sun,
 } from "lucide-react";
 
 interface DashboardNavbarProps {
@@ -41,27 +40,27 @@ export function DashboardNavbar({
   return (
     <header className="sticky top-0 z-20 h-14 w-full bg-white border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-3 select-none">
       {/* ===================================================================== */}
-      {/* 1. LEFT: SIDEBAR TRIGGER & GLOBAL SEARCH BAR (PERSIS SCREENSHOT)      */}
+      {/* 1. LEFT: SIDEBAR TRIGGER & GLOBAL SEARCH BAR (SHADCN COMMAND MENU)    */}
       {/* ===================================================================== */}
-      <div className="flex items-center gap-3 min-w-0">
-        <SidebarTrigger className="text-slate-600 hover:text-[#012A60] hover:bg-slate-100 transition-colors -ml-1" />
+      <div className="flex items-center gap-2.5 min-w-0">
+        <SidebarTrigger className="size-9 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors" />
         <CommandMenu role={role} />
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. RIGHT: ACTION ICONS (NOTIF, THEME, SETTINGS) & AVATAR PROFILE      */}
+      {/* 2. RIGHT: ACTION ICONS (NOTIF, SETTINGS) & AVATAR (100% LIGHT THEME)  */}
       {/* ===================================================================== */}
-      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        {/* Notifikasi Bell dengan Red Status Dot */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Notifikasi Bell dengan Crisp Red Dot Indicator */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
               aria-label="Notifikasi Sistem"
-              className="relative p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
+              className="relative size-9 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
             >
-              <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse" />
+              <Bell className="size-4" />
+              <span className="absolute top-2 right-2 size-2 rounded-full bg-rose-500 ring-2 ring-white" />
             </button>
           </DropdownMenuTrigger>
 
@@ -129,25 +128,18 @@ export function DashboardNavbar({
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Mode Terang Indicator Icon */}
-        <button
-          type="button"
-          aria-label="Mode Terang Aktif"
-          title="Mode Terang Aktif"
-          className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
-        >
-          <Sun className="w-4 h-4 text-amber-500" />
-        </button>
-
         {/* Settings Quick Icon */}
         <Link
           href="/dashboard/settings"
           aria-label="Pengaturan"
           title="Pengaturan Sistem"
-          className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
+          className="size-9 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
         >
-          <Settings className="w-4 h-4" />
+          <Settings className="size-4" />
         </Link>
+
+        {/* Pemisah Vertikal Halus */}
+        <div className="h-4 w-px bg-slate-200/80 mx-0.5" />
 
         {/* User Profile Dropdown Button */}
         <UserDropdownMenu
