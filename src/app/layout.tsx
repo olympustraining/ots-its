@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -72,8 +74,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className="min-h-screen bg-background font-sans antialiased text-foreground">
+    <html
+      lang="id"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body className={`${GeistSans.className} min-h-screen bg-background font-sans antialiased text-foreground`}>
         {children}
       </body>
     </html>

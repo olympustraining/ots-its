@@ -48,11 +48,11 @@ className="bg-emerald-50 text-emerald-800 border-emerald-200" // atau text-progr
 ## 3. Tipografi & Representasi Data
 
 1. **Antarmuka Utama (Sans-Serif)**:
-   - Gunakan **Inter** atau **Plus Jakarta Sans**.
+   - Gunakan **Geist Sans** (font resmi standar shadcn/ui by Vercel) untuk seluruh komponen antarmuka, tipografi navigasi, tombol, dan kartu.
    - Judul Halaman: `text-2xl` sampai `text-3xl font-bold tracking-tight text-brand-navy`.
    - Sub-label & Body: `text-sm font-medium text-slate-600`.
 2. **Metrik Biometrik & Telemetri (Monospace / Tabular)**:
-   - Gunakan `font-mono tabular-nums` untuk semua angka telemetri agar tidak bergeser (*jitter-free*).
+   - Gunakan **Geist Mono** (`font-mono tabular-nums`) untuk semua angka telemetri agar tidak bergeser (*jitter-free*).
    - Format:
      - $VO_2max$: `44.8 ml/kg/min`
      - Kekuatan Relatif: `1.68`
