@@ -47,7 +47,7 @@ export function DashboardMobileNav({
         <button
           type="button"
           aria-label="Buka Menu Navigasi"
-          className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors border border-slate-200/80"
+          className="lg:hidden p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors border border-slate-200/80"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -64,7 +64,7 @@ export function DashboardMobileNav({
             <div className="space-y-3">
               <DualBrandLogo size="sm" variant="light" href="/dashboard" />
 
-              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70">
+              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200/70">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="text-[11px] font-semibold text-slate-700">
@@ -102,7 +102,7 @@ export function DashboardMobileNav({
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`group flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all ${
+                  className={`group flex items-center justify-between px-3 py-2.5 rounded-md text-xs font-medium transition-all ${
                     isActive
                       ? "bg-sky-50 text-[#012A60] font-semibold"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
@@ -159,7 +159,7 @@ export function DashboardMobileNav({
               <button
                 type="submit"
                 title="Keluar dari Sistem"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>

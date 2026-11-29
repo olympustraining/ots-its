@@ -57,7 +57,7 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
       {/* ===================================================================== */}
       {/* 1. SIDEBAR HEADER: LOGO RESMI ITS INTEGRATED FITNESS PROGRAM          */}
       {/* ===================================================================== */}
-      <SidebarHeader className="p-3.5 pb-3 border-b border-slate-100">
+      <SidebarHeader className="p-3.5 border-b border-slate-100">
         <Link
           href="/dashboard"
           className="flex items-center px-1 py-1 rounded-md transition-opacity hover:opacity-95"
@@ -86,26 +86,6 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
             />
           </div>
         </Link>
-
-        {/* Status Role Pill (Hanya saat sidebar expanded) */}
-        <div className="mt-2.5 mx-0.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 flex items-center justify-between group-data-[collapsible=icon]:hidden">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-            <span className="text-[11px] font-semibold text-slate-700 truncate">
-              {isSuperadmin ? "Portal Admin" : "Portal Coach"}
-            </span>
-          </div>
-          <Badge
-            variant={isSuperadmin ? "default" : "secondary"}
-            className={`text-[9px] px-1.5 py-0 h-4 font-bold uppercase tracking-wider shrink-0 ${
-              isSuperadmin
-                ? "bg-[#012A60] text-white hover:bg-[#012A60]"
-                : "bg-sky-100 text-sky-800 border-sky-300 hover:bg-sky-100"
-            }`}
-          >
-            {role}
-          </Badge>
-        </div>
       </SidebarHeader>
 
       {/* ===================================================================== */}
@@ -131,7 +111,7 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
                       asChild
                       isActive={isActive}
                       tooltip={item.title}
-                      className={`h-9 px-2.5 rounded-lg text-xs font-medium transition-colors ${
+                      className={`h-9 px-2.5 rounded-md text-xs font-medium transition-colors ${
                         isActive
                           ? "bg-sky-50 text-[#012A60] font-bold shadow-xs hover:bg-sky-50 hover:text-[#012A60]"
                           : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"

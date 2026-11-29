@@ -123,7 +123,7 @@ export function DashboardNavbar({
             <DropdownMenuSeparator className="bg-slate-100 my-1" />
 
             <DropdownMenuGroup className="space-y-1">
-              <DropdownMenuItem className="p-2 rounded-lg hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
+              <DropdownMenuItem className="p-2 rounded-md hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold text-slate-800 leading-tight">
@@ -139,7 +139,7 @@ export function DashboardNavbar({
                 </div>
               </DropdownMenuItem>
 
-              <DropdownMenuItem className="p-2 rounded-lg hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
+              <DropdownMenuItem className="p-2 rounded-md hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-sky-500 mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold text-slate-800 leading-tight">
@@ -155,7 +155,7 @@ export function DashboardNavbar({
                 </div>
               </DropdownMenuItem>
 
-              <DropdownMenuItem className="p-2 rounded-lg hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
+              <DropdownMenuItem className="p-2 rounded-md hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold text-slate-800 leading-tight">

@@ -59,7 +59,7 @@ export function MemberNavbar({ name, username }: MemberNavbarProps) {
           <button
             type="submit"
             title="Keluar"
-            className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors border border-slate-200/60"
+            className="p-2 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors border border-slate-200/60"
           >
             <LogOut className="w-4 h-4" />
           </button>

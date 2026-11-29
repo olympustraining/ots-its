@@ -42,7 +42,7 @@ export function DashboardSidebar({
           <DualBrandLogo size="sm" variant="light" href="/dashboard" />
 
           {/* Role Status Pill */}
-          <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70">
+          <div className="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200/70">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-[11px] font-semibold text-slate-700">
@@ -80,7 +80,7 @@ export function DashboardSidebar({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                className={`group flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-all ${
                   isActive
                     ? "bg-sky-50 text-[#012A60] font-semibold shadow-xs"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
@@ -139,7 +139,7 @@ export function DashboardSidebar({
             <button
               type="submit"
               title="Keluar dari Sistem"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+              className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>

@@ -102,7 +102,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Member Aktif
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-sky-50 text-[#012A60]">
+                <div className="p-2 rounded-md bg-sky-50 text-[#012A60]">
                   <Users className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -125,7 +125,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Instruktur / Coach
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700">
+                <div className="p-2 rounded-md bg-emerald-50 text-emerald-700">
                   <UserCheck className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -145,7 +145,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Okupansi Fasilitas
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-amber-50 text-amber-700">
+                <div className="p-2 rounded-md bg-amber-50 text-amber-700">
                   <Activity className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -165,7 +165,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Status Sistem
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700">
+                <div className="p-2 rounded-md bg-emerald-50 text-emerald-700">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -187,7 +187,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Sesi Latihan Hari Ini
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-sky-50 text-[#012A60]">
+                <div className="p-2 rounded-md bg-sky-50 text-[#012A60]">
                   <Clock className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -207,7 +207,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Total Atlet Terdaftar
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700">
+                <div className="p-2 rounded-md bg-emerald-50 text-emerald-700">
                   <Users className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -227,7 +227,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-rose-700 uppercase tracking-wider">
                   Peringatan Medis
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-rose-50 text-rose-700">
+                <div className="p-2 rounded-md bg-rose-50 text-rose-700">
                   <AlertTriangle className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -247,7 +247,7 @@ export default async function DashboardPage() {
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Sport Science Test
                 </CardTitle>
-                <div className="p-2 rounded-lg bg-sky-50 text-sky-700">
+                <div className="p-2 rounded-md bg-sky-50 text-sky-700">
                   <HeartPulse className="w-4 h-4" />
                 </div>
               </CardHeader>
@@ -428,15 +428,15 @@ export default async function DashboardPage() {
                 Sistem OTS-ITS terintegrasi dengan 3 pilar sport science:
               </p>
               <div className="space-y-1">
-                <div className="flex items-center justify-between p-1.5 bg-white rounded-lg border border-sky-100">
+                <div className="flex items-center justify-between p-1.5 bg-white rounded-md border border-sky-100">
                   <span className="font-semibold text-[#0284C7]">FoundFit Strength</span>
                   <span className="text-[10px] text-slate-400">Kekuatan Fungsional</span>
                 </div>
-                <div className="flex items-center justify-between p-1.5 bg-white rounded-lg border border-orange-100">
+                <div className="flex items-center justify-between p-1.5 bg-white rounded-md border border-orange-100">
                   <span className="font-semibold text-[#EA580C]">Zumba Cardio</span>
                   <span className="text-[10px] text-slate-400">Kardiovaskular Energik</span>
                 </div>
-                <div className="flex items-center justify-between p-1.5 bg-white rounded-lg border border-emerald-100">
+                <div className="flex items-center justify-between p-1.5 bg-white rounded-md border border-emerald-100">
                   <span className="font-semibold text-[#10B981]">Yoga & Mobility</span>
                   <span className="text-[10px] text-slate-400">Fleksibilitas & Recovery</span>
                 </div>

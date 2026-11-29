@@ -91,7 +91,7 @@ export function LoginHeroShowcase() {
       {/* Bottom Content Area */}
       <div className="absolute bottom-6 inset-x-6 z-10 space-y-4">
         {/* Category Pill */}
-        <div className="inline-block px-3 py-1 rounded-lg bg-brand-orange text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md">
+        <div className="inline-block px-3 py-1 rounded-md bg-brand-orange text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md">
           {slide.badge}
         </div>
 

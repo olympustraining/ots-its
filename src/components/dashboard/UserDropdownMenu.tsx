@@ -139,7 +139,7 @@ export function UserDropdownMenu({
           <DropdownMenuItem asChild>
             <button
               type="submit"
-              className="w-full flex items-center gap-2 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 rounded-lg cursor-pointer transition-colors"
+              className="w-full flex items-center gap-2 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 rounded-md cursor-pointer transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Keluar dari Sistem</span>
