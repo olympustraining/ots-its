@@ -23,6 +23,11 @@ export default async function DashboardLayout({
 
   const { role, username, phone, email, namaLengkap } = session;
 
+  // Proteksi peran: Member diarahkan ke Portal Member
+  if (role === "MEMBER") {
+    redirect("/member");
+  }
+
   return (
     <SidebarProvider>
       <div className="min-h-screen w-full bg-[#F8FAFC] flex text-slate-900 antialiased selection:bg-[#012A60] selection:text-white">

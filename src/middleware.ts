@@ -13,36 +13,46 @@ export async function middleware(request: NextRequest) {
   const sessionToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
 
   let isAuthenticated = false;
+  let sessionRole: string | undefined = undefined;
+
   if (sessionToken) {
     try {
-      await jwtVerify(sessionToken, SECRET_KEY, { algorithms: ["HS256"] });
+      const { payload } = await jwtVerify(sessionToken, SECRET_KEY, {
+        algorithms: ["HS256"],
+      });
+      sessionRole = payload.role as string;
       isAuthenticated = true;
     } catch {
       isAuthenticated = false;
     }
   }
 
-  // 1. Rute yang wajib login
-  const isProtectedRoute = pathname.startsWith("/dashboard");
-
-  // 2. Rute login/autentikasi
+  // 1. Klasifikasi Rute
+  const isStaffRoute = pathname.startsWith("/dashboard");
+  const isMemberRoute = pathname.startsWith("/member");
   const isAuthRoute = pathname === "/login";
 
-  // Redirect jika belum login tapi mencoba akses rute terproteksi
-  if (isProtectedRoute && !isAuthenticated) {
+  // 2. Jika belum login dan mencoba membuka rute terproteksi
+  if ((isStaffRoute || isMemberRoute) && !isAuthenticated) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  // Redirect jika sudah login tapi mencoba membuka halaman login kembali
+  // 3. Jika sudah login dan membuka halaman /login
   if (isAuthRoute && isAuthenticated) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    const targetUrl = sessionRole === "MEMBER" ? "/member" : "/dashboard";
+    return NextResponse.redirect(new URL(targetUrl, request.url));
+  }
+
+  // 4. Role Guard: Member dilarang mengakses /dashboard staf
+  if (isStaffRoute && isAuthenticated && sessionRole === "MEMBER") {
+    return NextResponse.redirect(new URL("/member", request.url));
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: ["/dashboard/:path*", "/member/:path*", "/login"],
 };

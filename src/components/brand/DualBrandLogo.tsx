@@ -8,62 +8,92 @@ interface DualBrandLogoProps {
   variant?: "light" | "dark";
 }
 
-export function DualBrandLogo({ size = "md", href = "/", className = "", variant = "dark" }: DualBrandLogoProps) {
-  const dimensions = {
-    sm: { img: 32, textTitle: "text-xs", textSub: "text-[9px]", gap: "gap-2.5" },
-    md: { img: 40, textTitle: "text-sm", textSub: "text-[10px]", gap: "gap-3" },
-    lg: { img: 48, textTitle: "text-base", textSub: "text-xs", gap: "gap-4" },
-  }[size];
-
+export function DualBrandLogo({
+  size = "md",
+  href = "/",
+  className = "",
+  variant = "light",
+}: DualBrandLogoProps) {
   const isDark = variant === "dark";
   const titleColor = isDark ? "text-white" : "text-brand-navy";
   const subColor = isDark ? "text-slate-300" : "text-slate-500";
-  const dividerColor = isDark ? "bg-white/20" : "bg-slate-200";
+  const dividerColor = isDark ? "bg-white/30" : "bg-slate-300";
+
+  // Ukuran icon proporsional per varian & responsif mobile/desktop
+  const imgSizeClass = {
+    sm: "w-7 h-7 sm:w-8 sm:h-8",
+    md: "w-8 h-8 sm:w-10 sm:h-10",
+    lg: "w-9 h-9 sm:w-12 sm:h-12",
+  }[size];
+
+  const titleSizeClass = {
+    sm: "text-xs",
+    md: "text-xs sm:text-sm",
+    lg: "text-sm sm:text-base",
+  }[size];
+
+  const subSizeClass = {
+    sm: "text-[8px]",
+    md: "text-[8px] sm:text-[10px]",
+    lg: "text-[9px] sm:text-xs",
+  }[size];
+
+  const gapClass = {
+    sm: "gap-2 sm:gap-2.5",
+    md: "gap-2.5 sm:gap-3.5",
+    lg: "gap-3 sm:gap-4",
+  }[size];
+
+  const dividerHeightClass = {
+    sm: "h-6 sm:h-7",
+    md: "h-7 sm:h-8",
+    lg: "h-8 sm:h-10",
+  }[size];
 
   const content = (
-    <div className={`flex items-center ${dimensions.gap} ${className}`}>
-      {/* ITS Official Logo (Warna Biru Tema) */}
-      <div className="flex items-center gap-2.5">
+    <div className={`inline-flex items-center ${gapClass} flex-nowrap shrink-0 select-none ${className}`}>
+      {/* 1. Official ITS Logo & Text (Keduanya konsisten tampil di mobile & desktop) */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <div className="relative shrink-0 flex items-center justify-center">
           <Image
             src="/images/logos/its-logo-sm.webp"
             alt="Logo Institut Teknologi Sepuluh Nopember"
-            width={dimensions.img}
-            height={dimensions.img}
-            className="object-contain drop-shadow-md"
+            width={40}
+            height={40}
+            className={`${imgSizeClass} object-contain drop-shadow-xs`}
             priority
           />
         </div>
-        <div className="hidden sm:block text-left select-none">
-          <p className={`${dimensions.textTitle} font-black ${titleColor} leading-none tracking-tight`}>
+        <div className="flex flex-col text-left">
+          <p className={`${titleSizeClass} font-black ${titleColor} leading-none tracking-tight whitespace-nowrap`}>
             ITS
           </p>
-          <p className={`${dimensions.textSub} font-semibold tracking-tight leading-tight mt-0.5 opacity-90`}>
+          <p className={`${subSizeClass} font-semibold ${subColor} tracking-tight leading-tight mt-0.5 whitespace-nowrap`}>
             Institut Teknologi<br />Sepuluh Nopember
           </p>
         </div>
       </div>
 
-      {/* Divider */}
-      <div className={`h-8 w-px ${dividerColor}`} />
+      {/* 2. Divider Vertikal Kontras & Jelas */}
+      <div className={`${dividerHeightClass} w-[1.5px] ${dividerColor} shrink-0 mx-0.5`} />
 
-      {/* Olympus Training Logo (Warna Biru Tema) */}
-      <div className="flex items-center gap-2.5">
+      {/* 3. Olympus Training Logo & Text */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <div className="relative shrink-0 flex items-center justify-center">
           <Image
             src="/images/logos/olympus-logo-blue-sm.webp"
             alt="Logo Olympus Training"
-            width={dimensions.img}
-            height={dimensions.img}
-            className="object-contain drop-shadow-md rounded-full"
+            width={40}
+            height={40}
+            className={`${imgSizeClass} object-contain drop-shadow-xs rounded-full`}
             priority
           />
         </div>
-        <div className="text-left select-none">
-          <p className={`${dimensions.textTitle} font-black tracking-tight ${titleColor} leading-none`}>
+        <div className="flex flex-col text-left">
+          <p className={`${titleSizeClass} font-black tracking-tight ${titleColor} leading-none whitespace-nowrap`}>
             OLYMPUS TRAINING
           </p>
-          <p className={`${dimensions.textSub} font-bold tracking-wider leading-tight mt-0.5 ${isDark ? "text-cyan-400" : "text-slate-500"}`}>
+          <p className={`${subSizeClass} font-bold tracking-wider leading-tight mt-0.5 ${isDark ? "text-cyan-400" : "text-slate-500"} whitespace-nowrap`}>
             SPORT SCIENCE
           </p>
         </div>
@@ -73,7 +103,7 @@ export function DualBrandLogo({ size = "md", href = "/", className = "", variant
 
   if (href) {
     return (
-      <Link href={href} className="inline-block transition-opacity hover:opacity-90">
+      <Link href={href} className="inline-flex transition-opacity hover:opacity-90 shrink-0">
         {content}
       </Link>
     );

@@ -3,13 +3,13 @@
 import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/auth/password";
 import { detectIdentifier } from "@/lib/auth/identifier";
-import { createSession, deleteSession } from "@/lib/auth/session";
+import { createSession, deleteSession, UserRole } from "@/lib/auth/session";
 import { loginSchema } from "@/lib/auth/schema";
 import { logger } from "@/lib/logger";
 import { redirect } from "next/navigation";
 
 export type AuthActionResult =
-  | { success: true; message?: string }
+  | { success: true; role: UserRole; message?: string }
   | { success: false; error: string };
 
 export async function loginAction(rawInput: unknown): Promise<AuthActionResult> {
@@ -117,7 +117,7 @@ export async function loginAction(rawInput: unknown): Promise<AuthActionResult> 
       data: { userId: user.id, username: user.username, role: user.role },
     });
 
-    return { success: true };
+    return { success: true, role: user.role };
   } catch (error) {
     logger.error("Terjadi error internal saat memproses login", {
       context: "AUTH_LOGIN",

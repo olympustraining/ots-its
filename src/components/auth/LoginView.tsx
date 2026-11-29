@@ -12,10 +12,10 @@ export function LoginView() {
       <LoginHeroCarousel intervalMs={3000} />
 
       {/* ========================================================================= */}
-      {/* 2. TOP HEADER: MINIMALIST LOGOS (z-10 di atas background)                  */}
+      {/* 2. TOP HEADER: DUAL BRAND LOGOS (z-10 di atas background)                  */}
       {/* ========================================================================= */}
-      <header className="relative w-full px-5 sm:px-8 py-3.5 sm:py-5 z-10">
-        <div className="max-w-md md:max-w-7xl mx-auto flex items-center justify-between">
+      <header className="relative w-full px-4 sm:px-8 py-3.5 sm:py-5 z-10">
+        <div className="max-w-md md:max-w-7xl mx-auto flex items-center">
           <DualBrandLogo
             size="md"
             href="/"

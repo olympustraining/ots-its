@@ -33,7 +33,12 @@ export function LoginForm() {
         return;
       }
 
-      router.push("/dashboard");
+      // Role-Based Redirect: Member ke Portal Member, Staff ke Dashboard
+      if (result.role === "MEMBER") {
+        router.push("/member");
+      } else {
+        router.push("/dashboard");
+      }
       router.refresh();
     } catch {
       setErrorMessage("Terjadi gangguan koneksi. Silakan periksa jaringan Anda.");
