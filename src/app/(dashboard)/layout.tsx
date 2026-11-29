@@ -30,32 +30,24 @@ export default async function DashboardLayout({
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen w-full bg-[#F8FAFC] flex text-slate-900 antialiased selection:bg-[#012A60] selection:text-white">
-        {/* Official shadcn Sidebar (Collapsible to icon mode & responsive drawer) */}
-        <AppSidebar
+      <AppSidebar
+        role={role}
+        userName={namaLengkap}
+        username={username}
+        email={email}
+      />
+      <SidebarInset className="flex flex-1 flex-col min-w-0 bg-[#F8FAFC]">
+        <DashboardNavbar
           role={role}
           userName={namaLengkap}
           username={username}
+          phone={phone}
           email={email}
         />
-
-        {/* Inset Main Canvas */}
-        <SidebarInset className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC]">
-          {/* Top Navbar */}
-          <DashboardNavbar
-            role={role}
-            userName={namaLengkap}
-            username={username}
-            phone={phone}
-            email={email}
-          />
-
-          {/* Dynamic Page Content */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-            {children}
-          </main>
-        </SidebarInset>
-      </div>
+        <div className="flex flex-1 flex-col gap-4 p-4 pt-4">
+          {children}
+        </div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
