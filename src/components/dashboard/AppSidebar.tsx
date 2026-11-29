@@ -21,8 +21,17 @@ import {
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { logoutAction } from "@/server/actions/auth.actions";
-import { LogOut } from "lucide-react";
+import { LogOut, ChevronsUpDown, ShieldCheck, UserCheck } from "lucide-react";
 
 interface AppSidebarProps {
   role: UserRole;
@@ -158,36 +167,104 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
       </SidebarContent>
 
       {/* ===================================================================== */}
-      {/* 3. SIDEBAR FOOTER: USER CARD & LOGOUT SHADCN                          */}
+      {/* 3. SIDEBAR FOOTER: OFFICIAL SHADCN NAVUSER (AVATAR + DROPDOWN)        */}
       {/* ===================================================================== */}
-      <SidebarFooter className="p-3 border-t border-slate-100">
-        <div className="flex items-center justify-between p-2 rounded-md bg-slate-50/90 border border-slate-200/70 group-data-[collapsible=icon]:p-1 group-data-[collapsible=icon]:justify-center">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Avatar className="h-8 w-8 shrink-0 border border-slate-200 bg-[#012A60] text-white">
-              <AvatarFallback className="bg-[#012A60] text-white text-xs font-bold">
-                {initials || "U"}
-              </AvatarFallback>
-            </Avatar>
-            <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-              <p className="text-xs font-semibold text-slate-800 truncate">
-                {displayName}
-              </p>
-              <p className="text-[10px] text-slate-500 truncate">
-                @{username || "user"}
-              </p>
-            </div>
-          </div>
+      <SidebarFooter className="p-2 border-t border-slate-100">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton
+                  size="lg"
+                  className="data-[state=open]:bg-slate-100 data-[state=open]:text-slate-900 hover:bg-slate-50 transition-colors rounded-md p-1.5"
+                >
+                  <Avatar className="h-8 w-8 rounded-md border border-slate-200 bg-[#012A60] text-white shrink-0">
+                    <AvatarFallback className="rounded-md bg-[#012A60] text-white text-xs font-bold">
+                      {initials || "U"}
+                    </AvatarFallback>
+                  </Avatar>
 
-          <form action={logoutAction} className="group-data-[collapsible=icon]:hidden">
-            <button
-              type="submit"
-              title="Keluar dari Sistem"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
-          </form>
-        </div>
+                  <div className="grid flex-1 text-left text-xs leading-tight group-data-[collapsible=icon]:hidden">
+                    <span className="truncate font-semibold text-slate-800">
+                      {displayName}
+                    </span>
+                    <span className="truncate text-[10px] text-slate-500">
+                      @{username || "user"}
+                    </span>
+                  </div>
+
+                  <ChevronsUpDown className="ml-auto size-4 text-slate-400 group-data-[collapsible=icon]:hidden" />
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                className="w-64 rounded-md bg-white border border-slate-200/80 shadow-lg p-1.5"
+                side="right"
+                align="end"
+                sideOffset={8}
+              >
+                <DropdownMenuLabel className="p-2 font-normal">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar className="h-8 w-8 rounded-md border border-slate-200 bg-[#012A60] text-white shrink-0">
+                      <AvatarFallback className="rounded-md bg-[#012A60] text-white text-xs font-bold">
+                        {initials || "U"}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="grid flex-1 text-left text-xs leading-tight">
+                      <span className="truncate font-bold text-slate-900">
+                        {displayName}
+                      </span>
+                      <span className="truncate text-[10px] text-slate-500">
+                        @{username || "user"}
+                      </span>
+                    </div>
+                    <Badge
+                      variant={isSuperadmin ? "default" : "secondary"}
+                      className={`text-[9px] px-1.5 py-0 h-4 font-bold uppercase ${
+                        isSuperadmin
+                          ? "bg-[#012A60] text-white"
+                          : "bg-sky-100 text-sky-800 border-sky-300"
+                      }`}
+                    >
+                      {role}
+                    </Badge>
+                  </div>
+                </DropdownMenuLabel>
+
+                <DropdownMenuSeparator className="bg-slate-100 my-1" />
+
+                <DropdownMenuGroup className="px-1 py-0.5">
+                  <div className="px-2 py-1.5 text-[10px] text-slate-500 flex items-center gap-2">
+                    {isSuperadmin ? (
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    ) : (
+                      <UserCheck className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                    )}
+                    <span className="truncate">
+                      {isSuperadmin
+                        ? "Hak akses penuh Administrator"
+                        : "Hak akses pemantauan Coach"}
+                    </span>
+                  </div>
+                </DropdownMenuGroup>
+
+                <DropdownMenuSeparator className="bg-slate-100 my-1" />
+
+                <form action={logoutAction}>
+                  <DropdownMenuItem asChild>
+                    <button
+                      type="submit"
+                      className="w-full flex items-center gap-2 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 rounded-md cursor-pointer transition-colors"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Keluar dari Sistem</span>
+                    </button>
+                  </DropdownMenuItem>
+                </form>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
 
       {/* Resize / Collapse Rail */}

@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { UserRole } from "@/lib/auth/session";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -17,15 +16,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserDropdownMenu } from "@/components/dashboard/UserDropdownMenu";
+import { CommandMenu } from "@/components/dashboard/CommandMenu";
 import { DASHBOARD_NAV_ITEMS } from "@/components/dashboard/navigation-config";
 import {
   ChevronRight,
   Home,
-  Search,
   Bell,
   CheckCheck,
   Clock,
-  Sparkles,
 } from "lucide-react";
 
 interface DashboardNavbarProps {
@@ -88,21 +86,11 @@ export function DashboardNavbar({
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. RIGHT: SEARCH, NOTIFIKASI, & PROFIL                                 */}
+      {/* 2. RIGHT: SEARCH (CMD+K), NOTIFIKASI, & PROFIL                         */}
       {/* ===================================================================== */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-        {/* A. SEARCH BAR RESPONSIF */}
-        <div className="relative w-36 xs:w-48 sm:w-60 md:w-72 lg:w-80">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-          <Input
-            type="search"
-            placeholder="Cari atlet, member, jadwal..."
-            className="w-full pl-8 pr-7 sm:pr-10 h-8 sm:h-9 text-xs bg-slate-50/90 border-slate-200/90 focus:bg-white focus:border-[#012A60] rounded-lg transition-colors placeholder:text-slate-400"
-          />
-          <kbd className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none hidden md:inline-flex h-4 select-none items-center gap-0.5 rounded border border-slate-200 bg-white px-1 font-mono text-[9px] font-medium text-slate-400">
-            ⌘K
-          </kbd>
-        </div>
+        {/* A. SEARCH BAR RESPONSIF DENGAN SHADCN COMMAND & CMD+K */}
+        <CommandMenu role={role} />
 
         {/* B. NOTIFIKASI DROPDOWN */}
         <DropdownMenu>
@@ -110,7 +98,7 @@ export function DashboardNavbar({
             <button
               type="button"
               aria-label="Notifikasi Sistem"
-              className="relative p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20 shrink-0"
+              className="relative p-2 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20 shrink-0"
             >
               <Bell className="w-4 h-4" />
               {/* Notif Indicator Badge */}

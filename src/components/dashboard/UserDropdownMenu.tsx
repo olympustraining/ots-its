@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, ShieldCheck, UserCheck, ChevronDown, Phone, Mail } from "lucide-react";
+import { LogOut, ShieldCheck, UserCheck, ChevronsUpDown, Phone, Mail } from "lucide-react";
 
 interface UserDropdownMenuProps {
   name?: string | null;
@@ -47,16 +47,16 @@ export function UserDropdownMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2.5 p-1.5 pr-2.5 rounded-full hover:bg-slate-100 transition-colors border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20"
+          className="flex items-center gap-2 p-1.5 pr-2 rounded-md hover:bg-slate-100 transition-colors border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20"
         >
-          <Avatar className="h-8 w-8 border border-slate-200 bg-[#012A60] text-white font-semibold text-xs">
-            <AvatarFallback className="bg-[#012A60] text-white text-xs font-bold">
+          <Avatar className="h-8 w-8 rounded-md border border-slate-200 bg-[#012A60] text-white font-semibold text-xs shrink-0">
+            <AvatarFallback className="rounded-md bg-[#012A60] text-white text-xs font-bold">
               {initials || "U"}
             </AvatarFallback>
           </Avatar>
 
           <div className="hidden md:flex flex-col text-left">
-            <span className="text-xs font-semibold text-slate-800 leading-tight truncate max-w-[140px]">
+            <span className="text-xs font-semibold text-slate-800 leading-tight truncate max-w-[130px]">
               {displayName}
             </span>
             <span className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">
@@ -64,7 +64,7 @@ export function UserDropdownMenu({
             </span>
           </div>
 
-          <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden md:block" />
+          <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 hidden md:block shrink-0" />
         </button>
       </DropdownMenuTrigger>
 
