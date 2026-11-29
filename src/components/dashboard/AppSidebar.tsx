@@ -46,45 +46,35 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
   return (
     <Sidebar collapsible="icon" className="border-r border-slate-200/80 bg-white">
       {/* ===================================================================== */}
-      {/* 1. SIDEBAR HEADER: ELEGAN & PROPORSI RAPI (TIDAK CRAMPED)             */}
+      {/* 1. SIDEBAR HEADER: LOGO RESMI ITS INTEGRATED FITNESS PROGRAM          */}
       {/* ===================================================================== */}
       <SidebarHeader className="p-3.5 pb-3 border-b border-slate-100">
         <Link
           href="/dashboard"
-          className="flex items-center gap-3 px-1 py-1 rounded-xl transition-opacity hover:opacity-95"
+          className="flex items-center px-1 py-1 rounded-xl transition-opacity hover:opacity-95"
         >
-          {/* Twin Emblem Badges (ITS & Olympus) */}
-          <div className="flex items-center -space-x-2 shrink-0">
-            <div className="relative z-10 w-8 h-8 rounded-lg bg-white border border-slate-200 shadow-xs flex items-center justify-center p-1">
-              <Image
-                src="/images/logos/its-logo-sm.webp"
-                alt="Logo ITS"
-                width={24}
-                height={24}
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="relative z-0 w-8 h-8 rounded-lg bg-sky-50 border border-slate-200 shadow-xs flex items-center justify-center p-1">
-              <Image
-                src="/images/logos/olympus-logo-blue-sm.webp"
-                alt="Logo Olympus Training"
-                width={24}
-                height={24}
-                className="object-contain rounded-full"
-                priority
-              />
-            </div>
+          {/* Tampilan saat Sidebar Collapsed (Ikon/Emblem Atletik Dinamis) */}
+          <div className="hidden group-data-[collapsible=icon]:flex items-center justify-center w-full py-0.5">
+            <Image
+              src="/images/logos/its-fitness-program-emblem.webp"
+              alt="ITS Integrated Fitness Program"
+              width={32}
+              height={32}
+              className="w-7 h-7 object-contain drop-shadow-xs"
+              priority
+            />
           </div>
 
-          {/* Title & Organization Text (Clean & Compact) */}
-          <div className="flex flex-col min-w-0 text-left group-data-[collapsible=icon]:hidden">
-            <span className="text-xs font-black tracking-tight text-[#012A60] truncate leading-tight">
-              ITS Integrated Fitness
-            </span>
-            <span className="text-[10px] text-slate-500 font-semibold tracking-tight truncate leading-tight mt-0.5">
-              Sport Science &bull; Olympus
-            </span>
+          {/* Tampilan saat Sidebar Expanded (Logo Resmi ITS Integrated Fitness Program) */}
+          <div className="flex items-center group-data-[collapsible=icon]:hidden">
+            <Image
+              src="/images/logos/its-fitness-program-logo.webp"
+              alt="ITS Integrated Fitness Program"
+              width={200}
+              height={62}
+              className="h-10 w-auto object-contain drop-shadow-xs"
+              priority
+            />
           </div>
         </Link>
 

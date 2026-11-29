@@ -23,39 +23,16 @@ export function MemberNavbar({ name, username }: MemberNavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 h-16 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between select-none">
-      {/* Brand Logo Lockup */}
-      <Link href="/member" className="flex items-center gap-3">
-        <div className="flex items-center -space-x-2 shrink-0">
-          <div className="relative z-10 w-8 h-8 rounded-lg bg-white border border-slate-200 shadow-xs flex items-center justify-center p-1">
-            <Image
-              src="/images/logos/its-logo-sm.webp"
-              alt="Logo ITS"
-              width={24}
-              height={24}
-              className="object-contain"
-              priority
-            />
-          </div>
-          <div className="relative z-0 w-8 h-8 rounded-lg bg-sky-50 border border-slate-200 shadow-xs flex items-center justify-center p-1">
-            <Image
-              src="/images/logos/olympus-logo-blue-sm.webp"
-              alt="Logo Olympus"
-              width={24}
-              height={24}
-              className="object-contain rounded-full"
-              priority
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col text-left">
-          <span className="text-xs font-black tracking-tight text-[#012A60] leading-tight">
-            ITS Member Hub
-          </span>
-          <span className="text-[10px] text-slate-500 font-semibold tracking-tight leading-tight">
-            Integrated Fitness Program
-          </span>
-        </div>
+      {/* Brand Logo Lockup: Logo Resmi ITS Integrated Fitness Program */}
+      <Link href="/member" className="flex items-center gap-3 transition-opacity hover:opacity-95">
+        <Image
+          src="/images/logos/its-fitness-program-logo.webp"
+          alt="ITS Integrated Fitness Program"
+          width={180}
+          height={54}
+          className="h-9 sm:h-10 w-auto object-contain drop-shadow-xs"
+          priority
+        />
       </Link>
 
       {/* Member Profile & Logout */}
