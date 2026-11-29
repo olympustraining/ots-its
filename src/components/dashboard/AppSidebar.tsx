@@ -4,23 +4,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserRole } from "@/lib/auth/session";
-import { getNavItemsForRole } from "@/components/dashboard/navigation-config";
 import {
   Sidebar,
   SidebarHeader,
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarGroupContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarMenuBadge,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
   SidebarFooter,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,19 +35,48 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { logoutAction } from "@/server/actions/auth.actions";
-import { LogOut, ChevronsUpDown, ShieldCheck, UserCheck } from "lucide-react";
+import {
+  LayoutDashboard,
+  Users,
+  CalendarDays,
+  FileBarChart,
+  Settings,
+  Clock,
+  HeartPulse,
+  Activity,
+  ChevronsUpDown,
+  ChevronRight,
+  LogOut,
+  ShieldCheck,
+  UserCheck,
+  Sparkles,
+  LucideIcon,
+} from "lucide-react";
+
+interface SubNavItem {
+  title: string;
+  url: string;
+}
+
+interface NavCollapsibleItem {
+  title: string;
+  icon: LucideIcon;
+  isActive?: boolean;
+  items: SubNavItem[];
+}
 
 interface AppSidebarProps {
   role: UserRole;
   userName?: string | null;
   username?: string | null;
+  email?: string | null;
 }
 
-export function AppSidebar({ role, userName, username }: AppSidebarProps) {
+export function AppSidebar({ role, userName, username, email }: AppSidebarProps) {
   const pathname = usePathname();
-  const navItems = getNavItemsForRole(role);
   const isSuperadmin = role === "SUPERADMIN";
   const displayName = userName || username || "Pengguna";
+  const userEmail = email || `${username ? `@${username}` : "admin@its.ac.id"}`;
 
   const initials = displayName
     .split(" ")
@@ -52,192 +85,336 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
     .map((w) => w[0].toUpperCase())
     .join("");
 
+  // =========================================================================
+  // Menu Navigation Tree Sesuai Desain Kanonik shadcn/ui
+  // =========================================================================
+  const superadminNavItems: NavCollapsibleItem[] = [
+    {
+      title: "Manajemen Atlet",
+      icon: Users,
+      isActive:
+        pathname.startsWith("/dashboard/members") ||
+        pathname.startsWith("/dashboard/athletes"),
+      items: [
+        { title: "Data Member", url: "/dashboard/members" },
+        { title: "Alert & Profil Medis", url: "/dashboard/athletes" },
+      ],
+    },
+    {
+      title: "Fasilitas & Jadwal",
+      icon: CalendarDays,
+      isActive:
+        pathname.startsWith("/dashboard/schedule") ||
+        pathname.startsWith("/dashboard/coaches"),
+      items: [
+        { title: "Jadwal & Okupansi Gym", url: "/dashboard/schedule" },
+        { title: "Tim Instruktur Coach", url: "/dashboard/coaches" },
+      ],
+    },
+    {
+      title: "Sport Science Hub",
+      icon: Activity,
+      isActive:
+        pathname.startsWith("/dashboard/physical-tests") ||
+        pathname.startsWith("/dashboard/programs") ||
+        pathname.startsWith("/dashboard/reports"),
+      items: [
+        { title: "Pengujian Biometrik", url: "/dashboard/physical-tests" },
+        { title: "Program Tri-Pilar OTS", url: "/dashboard/programs" },
+        { title: "Laporan & Analitik", url: "/dashboard/reports" },
+      ],
+    },
+    {
+      title: "Pengaturan Sistem",
+      icon: Settings,
+      isActive: pathname.startsWith("/dashboard/settings"),
+      items: [
+        { title: "Konfigurasi Kuota", url: "/dashboard/settings" },
+        { title: "Audit Trail Log", url: "/dashboard/reports" },
+      ],
+    },
+  ];
+
+  const coachNavItems: NavCollapsibleItem[] = [
+    {
+      title: "Sesi & Presensi",
+      icon: Clock,
+      isActive:
+        pathname.startsWith("/dashboard/sessions") ||
+        pathname.startsWith("/dashboard/schedule"),
+      items: [
+        { title: "Sesi Latihan Aktif", url: "/dashboard/sessions" },
+        { title: "Jadwal Gym Hari Ini", url: "/dashboard/schedule" },
+      ],
+    },
+    {
+      title: "Atlet & Medis",
+      icon: HeartPulse,
+      isActive:
+        pathname.startsWith("/dashboard/athletes") ||
+        pathname.startsWith("/dashboard/members"),
+      items: [
+        { title: "Daftar Atlet Binaan", url: "/dashboard/athletes" },
+        { title: "Data Profil Member", url: "/dashboard/members" },
+      ],
+    },
+    {
+      title: "Sport Science",
+      icon: Activity,
+      isActive:
+        pathname.startsWith("/dashboard/physical-tests") ||
+        pathname.startsWith("/dashboard/programs"),
+      items: [
+        { title: "Uji Fisik & VO2max", url: "/dashboard/physical-tests" },
+        { title: "Program Tri-Pilar OTS", url: "/dashboard/programs" },
+      ],
+    },
+    {
+      title: "Laporan & Evaluasi",
+      icon: FileBarChart,
+      isActive: pathname.startsWith("/dashboard/reports"),
+      items: [
+        { title: "Analitik Kemajuan", url: "/dashboard/reports" },
+      ],
+    },
+  ];
+
+  const navItems = isSuperadmin ? superadminNavItems : coachNavItems;
+
   return (
-    <Sidebar collapsible="icon" className="border-r border-slate-200/80 bg-white">
+    <Sidebar collapsible="icon">
       {/* ===================================================================== */}
-      {/* 1. SIDEBAR HEADER: LOGO RESMI ITS INTEGRATED FITNESS PROGRAM          */}
+      {/* 1. SIDEBAR HEADER: TEAM / WORKSPACE SWITCHER (PERSIS SHADCN UI)       */}
       {/* ===================================================================== */}
-      <SidebarHeader className="p-3.5 border-b border-slate-100">
-        <Link
-          href="/dashboard"
-          className="flex items-center px-1 py-1 rounded-md transition-opacity hover:opacity-95"
-        >
-          {/* Tampilan saat Sidebar Collapsed (Ikon/Emblem Atletik Dinamis) */}
-          <div className="hidden group-data-[collapsible=icon]:flex items-center justify-center w-full py-0.5">
-            <Image
-              src="/images/logos/its-fitness-program-emblem.webp"
-              alt="ITS Integrated Fitness Program"
-              width={32}
-              height={32}
-              className="w-7 h-7 object-contain drop-shadow-xs"
-              priority
-            />
-          </div>
-
-          {/* Tampilan saat Sidebar Expanded (Logo Resmi ITS Integrated Fitness Program) */}
-          <div className="flex items-center group-data-[collapsible=icon]:hidden">
-            <Image
-              src="/images/logos/its-fitness-program-logo.webp"
-              alt="ITS Integrated Fitness Program"
-              width={200}
-              height={62}
-              className="h-10 w-auto object-contain drop-shadow-xs"
-              priority
-            />
-          </div>
-        </Link>
-      </SidebarHeader>
-
-      {/* ===================================================================== */}
-      {/* 2. SIDEBAR CONTENT: MENU NAVIGASI SHADCN RESMI                        */}
-      {/* ===================================================================== */}
-      <SidebarContent className="px-2 py-2">
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">
-            Navigasi Utama
-          </SidebarGroupLabel>
-
-          <SidebarGroupContent>
-            <SidebarMenu className="space-y-1">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== "/dashboard" && pathname.startsWith(item.href));
-
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive}
-                      tooltip={item.title}
-                      className={`h-9 px-2.5 rounded-md text-xs font-medium transition-colors ${
-                        isActive
-                          ? "bg-sky-50 text-[#012A60] font-bold shadow-xs hover:bg-sky-50 hover:text-[#012A60]"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
-                      }`}
-                    >
-                      <Link href={item.href} className="flex items-center gap-2.5 w-full">
-                        <Icon
-                          className={`w-4 h-4 shrink-0 transition-colors ${
-                            isActive ? "text-[#012A60]" : "text-slate-400"
-                          }`}
-                        />
-                        <span className="truncate">{item.title}</span>
-                      </Link>
-                    </SidebarMenuButton>
-
-                    {item.badge && (
-                      <SidebarMenuBadge
-                        className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase leading-none ${
-                          item.badgeVariant === "destructive"
-                            ? "bg-rose-100 text-rose-700 border border-rose-200"
-                            : "bg-sky-100 text-sky-800 border border-sky-200"
-                        }`}
-                      >
-                        {item.badge}
-                      </SidebarMenuBadge>
-                    )}
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-
-      {/* ===================================================================== */}
-      {/* 3. SIDEBAR FOOTER: OFFICIAL SHADCN NAVUSER (AVATAR + DROPDOWN)        */}
-      {/* ===================================================================== */}
-      <SidebarFooter className="p-2 border-t border-slate-100">
+      <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                   size="lg"
-                  className="data-[state=open]:bg-slate-100 data-[state=open]:text-slate-900 hover:bg-slate-50 transition-colors rounded-md p-1.5"
+                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 >
-                  <Avatar className="h-8 w-8 rounded-md border border-slate-200 bg-[#012A60] text-white shrink-0">
-                    <AvatarFallback className="rounded-md bg-[#012A60] text-white text-xs font-bold">
-                      {initials || "U"}
-                    </AvatarFallback>
-                  </Avatar>
+                  {/* Logo Container Persegi Membulat Berlatar Navy */}
+                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-[#012A60] text-sidebar-primary-foreground shadow-xs shrink-0">
+                    <Image
+                      src="/images/logos/its-fitness-program-emblem.webp"
+                      alt="ITS Integrated Fitness"
+                      width={22}
+                      height={22}
+                      className="w-5 h-5 object-contain"
+                      priority
+                    />
+                  </div>
 
-                  <div className="grid flex-1 text-left text-xs leading-tight group-data-[collapsible=icon]:hidden">
-                    <span className="truncate font-semibold text-slate-800">
-                      {displayName}
+                  {/* Judul & Kategori Organisasi */}
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-semibold text-slate-900">
+                      ITS Integrated Fitness
                     </span>
-                    <span className="truncate text-[10px] text-slate-500">
-                      @{username || "user"}
+                    <span className="truncate text-xs text-slate-500">
+                      Enterprise
                     </span>
                   </div>
 
-                  <ChevronsUpDown className="ml-auto size-4 text-slate-400 group-data-[collapsible=icon]:hidden" />
+                  <ChevronsUpDown className="ml-auto size-4 text-slate-400" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
 
               <DropdownMenuContent
-                className="w-64 rounded-md bg-white border border-slate-200/80 shadow-lg p-1.5"
-                side="right"
-                align="end"
-                sideOffset={8}
+                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                align="start"
+                side="bottom"
+                sideOffset={4}
               >
-                <DropdownMenuLabel className="p-2 font-normal">
-                  <div className="flex items-center gap-2.5">
-                    <Avatar className="h-8 w-8 rounded-md border border-slate-200 bg-[#012A60] text-white shrink-0">
-                      <AvatarFallback className="rounded-md bg-[#012A60] text-white text-xs font-bold">
+                <DropdownMenuLabel className="text-xs text-slate-500">
+                  Workspace & Program
+                </DropdownMenuLabel>
+                <DropdownMenuItem className="gap-2 p-2 cursor-pointer">
+                  <div className="flex size-6 items-center justify-center rounded-sm border bg-[#012A60]">
+                    <Image
+                      src="/images/logos/its-fitness-program-emblem.webp"
+                      alt="ITS"
+                      width={16}
+                      height={16}
+                      className="w-3.5 h-3.5 object-contain"
+                    />
+                  </div>
+                  <div className="font-medium text-slate-900">
+                    ITS Integrated Fitness
+                  </div>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="gap-2 p-2 cursor-pointer">
+                  <div className="flex size-6 items-center justify-center rounded-sm border bg-[#FF5A1F] text-white font-bold text-[9px]">
+                    OTS
+                  </div>
+                  <div className="font-medium text-slate-900">
+                    Olympus Training System
+                  </div>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+
+      {/* ===================================================================== */}
+      {/* 2. SIDEBAR CONTENT: PLATFORM GROUP DENGAN SUBMENU COLLAPSIBLE SHADCN  */}
+      {/* ===================================================================== */}
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Platform</SidebarGroupLabel>
+          <SidebarMenu>
+            {/* Direct Menu Item: Ringkasan / Dashboard */}
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === "/dashboard"}
+                tooltip="Ringkasan"
+              >
+                <Link href="/dashboard">
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Ringkasan</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            {/* Collapsible Menu Items with Indented Sub-items & Vertical Border Guide */}
+            {navItems.map((item) => (
+              <Collapsible
+                key={item.title}
+                asChild
+                defaultOpen={item.isActive}
+                className="group/collapsible"
+              >
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton tooltip={item.title}>
+                      {item.icon && <item.icon className="w-4 h-4" />}
+                      <span>{item.title}</span>
+                      <ChevronRight className="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <SidebarMenuSub>
+                      {item.items?.map((subItem) => {
+                        const isSubActive = pathname === subItem.url;
+                        return (
+                          <SidebarMenuSubItem key={subItem.title}>
+                            <SidebarMenuSubButton asChild isActive={isSubActive}>
+                              <Link href={subItem.url}>
+                                <span>{subItem.title}</span>
+                              </Link>
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        );
+                      })}
+                    </SidebarMenuSub>
+                  </CollapsibleContent>
+                </SidebarMenuItem>
+              </Collapsible>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+
+      {/* ===================================================================== */}
+      {/* 3. SIDEBAR FOOTER: NAVUSER DENGAN CIRCULAR AVATAR & STATUS INDICATOR  */}
+      {/* ===================================================================== */}
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton
+                  size="lg"
+                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                >
+                  {/* Circular Avatar dengan Online Dot Indicator Sesuai Shadcn Docs */}
+                  <div className="relative shrink-0">
+                    <Avatar className="h-8 w-8 rounded-full border border-slate-200">
+                      <AvatarImage
+                        src="/images/avatars/user-avatar.png"
+                        alt={displayName}
+                      />
+                      <AvatarFallback className="rounded-full bg-[#012A60] text-white text-xs font-bold">
                         {initials || "U"}
                       </AvatarFallback>
                     </Avatar>
-                    <div className="grid flex-1 text-left text-xs leading-tight">
-                      <span className="truncate font-bold text-slate-900">
+                    <span className="absolute bottom-0 right-0 size-2 rounded-full bg-emerald-500 ring-2 ring-white" />
+                  </div>
+
+                  {/* Username & Email / Handle */}
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-semibold text-slate-900">
+                      {displayName}
+                    </span>
+                    <span className="truncate text-xs text-slate-500">
+                      {userEmail}
+                    </span>
+                  </div>
+
+                  <ChevronsUpDown className="ml-auto size-4 text-slate-400" />
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                side="bottom"
+                align="end"
+                sideOffset={4}
+              >
+                <DropdownMenuLabel className="p-0 font-normal">
+                  <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                    <Avatar className="h-8 w-8 rounded-full border border-slate-200">
+                      <AvatarImage
+                        src="/images/avatars/user-avatar.png"
+                        alt={displayName}
+                      />
+                      <AvatarFallback className="rounded-full bg-[#012A60] text-white text-xs font-bold">
+                        {initials || "U"}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="grid flex-1 text-left text-sm leading-tight">
+                      <span className="truncate font-semibold text-slate-900">
                         {displayName}
                       </span>
-                      <span className="truncate text-[10px] text-slate-500">
-                        @{username || "user"}
+                      <span className="truncate text-xs text-slate-500">
+                        {userEmail}
                       </span>
                     </div>
-                    <Badge
-                      variant={isSuperadmin ? "default" : "secondary"}
-                      className={`text-[9px] px-1.5 py-0 h-4 font-bold uppercase ${
-                        isSuperadmin
-                          ? "bg-[#012A60] text-white"
-                          : "bg-sky-100 text-sky-800 border-sky-300"
-                      }`}
-                    >
-                      {role}
-                    </Badge>
                   </div>
                 </DropdownMenuLabel>
 
-                <DropdownMenuSeparator className="bg-slate-100 my-1" />
+                <DropdownMenuSeparator />
 
-                <DropdownMenuGroup className="px-1 py-0.5">
-                  <div className="px-2 py-1.5 text-[10px] text-slate-500 flex items-center gap-2">
+                <DropdownMenuGroup>
+                  <DropdownMenuItem className="gap-2 text-xs">
+                    <Sparkles className="size-4 text-amber-500" />
+                    <span>Role Akses: {role}</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="gap-2 text-xs">
                     {isSuperadmin ? (
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <ShieldCheck className="size-4 text-emerald-600" />
                     ) : (
-                      <UserCheck className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                      <UserCheck className="size-4 text-sky-600" />
                     )}
-                    <span className="truncate">
-                      {isSuperadmin
-                        ? "Hak akses penuh Administrator"
-                        : "Hak akses pemantauan Coach"}
+                    <span>
+                      {isSuperadmin ? "Admin Penuh" : "Coach Instruktur"}
                     </span>
-                  </div>
+                  </DropdownMenuItem>
                 </DropdownMenuGroup>
 
-                <DropdownMenuSeparator className="bg-slate-100 my-1" />
+                <DropdownMenuSeparator />
 
                 <form action={logoutAction}>
                   <DropdownMenuItem asChild>
                     <button
                       type="submit"
-                      className="w-full flex items-center gap-2 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 rounded-md cursor-pointer transition-colors"
+                      className="w-full flex items-center gap-2 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 cursor-pointer transition-colors"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>Keluar dari Sistem</span>
+                      <LogOut className="size-4" />
+                      <span>Log out</span>
                     </button>
                   </DropdownMenuItem>
                 </form>

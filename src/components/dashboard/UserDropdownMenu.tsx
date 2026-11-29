@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { LogOut, ShieldCheck, UserCheck, ChevronsUpDown, Phone, Mail } from "lucide-react";
 
@@ -47,13 +47,17 @@ export function UserDropdownMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2 p-1.5 pr-2 rounded-md hover:bg-slate-100 transition-colors border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20"
+          className="flex items-center gap-2 p-1.5 pr-2 rounded-lg hover:bg-slate-100 transition-colors border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20"
         >
-          <Avatar className="h-8 w-8 rounded-md border border-slate-200 bg-[#012A60] text-white font-semibold text-xs shrink-0">
-            <AvatarFallback className="rounded-md bg-[#012A60] text-white text-xs font-bold">
-              {initials || "U"}
-            </AvatarFallback>
-          </Avatar>
+          <div className="relative shrink-0">
+            <Avatar className="h-8 w-8 rounded-full border border-slate-200">
+              <AvatarImage src="/images/avatars/user-avatar.png" alt={displayName} />
+              <AvatarFallback className="rounded-full bg-[#012A60] text-white text-xs font-bold">
+                {initials || "U"}
+              </AvatarFallback>
+            </Avatar>
+            <span className="absolute bottom-0 right-0 size-2 rounded-full bg-emerald-500 ring-2 ring-white" />
+          </div>
 
           <div className="hidden md:flex flex-col text-left">
             <span className="text-xs font-semibold text-slate-800 leading-tight truncate max-w-[130px]">

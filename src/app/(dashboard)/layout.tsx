@@ -36,6 +36,7 @@ export default async function DashboardLayout({
           role={role}
           userName={namaLengkap}
           username={username}
+          email={email}
         />
 
         {/* Inset Main Canvas */}
