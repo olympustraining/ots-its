@@ -10,7 +10,7 @@ async function main() {
   // 1. SEED AKUN SUPERADMIN (1 Akun)
   // Karakteristik: Cukup di tabel `users` saja, TIDAK memiliki `member_profiles`.
   // =========================================================================
-  const adminPasswordPlain = "AdminPassword123!";
+  const adminPasswordPlain = "Admin123!";
   const adminPasswordHash = await bcrypt.hash(adminPasswordPlain, 10);
 
   const adminData = {
@@ -48,7 +48,7 @@ async function main() {
   // 2. SEED AKUN COACH (1 Akun)
   // Karakteristik: Cukup di tabel `users` saja, TIDAK memiliki `member_profiles`.
   // =========================================================================
-  const coachPasswordPlain = "CoachPassword123!";
+  const coachPasswordPlain = "Coach123!";
   const coachPasswordHash = await bcrypt.hash(coachPasswordPlain, 10);
 
   const coachData = {
@@ -86,7 +86,7 @@ async function main() {
   // 3. SEED AKUN MEMBER 1 (User Pria - Dimas Pratama)
   // Karakteristik: Tabel `users` + Relasi 1-to-1 Wajib ke `member_profiles`.
   // =========================================================================
-  const member1PasswordPlain = "MemberPassword123!";
+  const member1PasswordPlain = "Member123!";
   const member1PasswordHash = await bcrypt.hash(member1PasswordPlain, 10);
 
   const member1Data = {
@@ -160,7 +160,7 @@ async function main() {
   // 4. SEED AKUN MEMBER 2 (User Wanita - Siti Rahmawati)
   // Karakteristik: Tabel `users` + Relasi 1-to-1 Wajib ke `member_profiles`.
   // =========================================================================
-  const member2PasswordPlain = "MemberPassword123!";
+  const member2PasswordPlain = "Member123!";
   const member2PasswordHash = await bcrypt.hash(member2PasswordPlain, 10);
 
   const member2Data = {

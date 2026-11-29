@@ -22,8 +22,8 @@ export function LoginForm() {
 
     try {
       const result = await loginAction({
-        identifier,
-        password,
+        identifier: identifier.trim(),
+        password: password.trim(),
         rememberMe,
       });
 
