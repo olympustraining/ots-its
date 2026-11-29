@@ -172,76 +172,37 @@ export function AppSidebar({ role, userName, username, email }: AppSidebarProps)
   return (
     <Sidebar collapsible="icon" className="border-r border-slate-200/80 bg-white">
       {/* ===================================================================== */}
-      {/* 1. SIDEBAR HEADER: WORKSPACE SWITCHER                                 */}
+      {/* 1. SIDEBAR HEADER: LOGO RESMI ITS INTEGRATED FITNESS PROGRAM          */}
       {/* ===================================================================== */}
-      <SidebarHeader className="p-3 border-b border-slate-100">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <SidebarMenuButton
-                  size="lg"
-                  className="data-[state=open]:bg-slate-100 hover:bg-slate-50 transition-colors"
-                >
-                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-[#012A60] text-white shadow-xs shrink-0">
-                    <Image
-                      src="/images/logos/its-fitness-program-emblem.webp"
-                      alt="ITS Integrated Fitness"
-                      width={22}
-                      height={22}
-                      className="w-5 h-5 object-contain"
-                      priority
-                    />
-                  </div>
+      <SidebarHeader className="p-3.5 border-b border-slate-100">
+        <Link
+          href="/dashboard"
+          className="flex items-center px-1 py-1 rounded-md transition-opacity hover:opacity-95"
+        >
+          {/* Tampilan saat Sidebar Collapsed (Ikon/Emblem Atletik Dinamis) */}
+          <div className="hidden group-data-[collapsible=icon]:flex items-center justify-center w-full py-0.5">
+            <Image
+              src="/images/logos/its-fitness-program-emblem.webp"
+              alt="ITS Integrated Fitness Program"
+              width={32}
+              height={32}
+              className="w-7 h-7 object-contain drop-shadow-xs"
+              priority
+            />
+          </div>
 
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-bold text-slate-900">
-                      ITS Fitness Hub
-                    </span>
-                    <span className="truncate text-xs text-slate-500">
-                      Enterprise Suite
-                    </span>
-                  </div>
-
-                  <ChevronsUpDown className="ml-auto size-4 text-slate-400" />
-                </SidebarMenuButton>
-              </DropdownMenuTrigger>
-
-              <DropdownMenuContent
-                className="w-60 rounded-lg bg-white border border-slate-200/80 shadow-lg p-1.5"
-                align="start"
-                side="bottom"
-                sideOffset={4}
-              >
-                <DropdownMenuLabel className="text-xs text-slate-500 font-semibold px-2 py-1">
-                  Program & Workspace
-                </DropdownMenuLabel>
-                <DropdownMenuItem className="gap-2 p-2 cursor-pointer rounded-md hover:bg-slate-50">
-                  <div className="flex size-6 items-center justify-center rounded-md border bg-[#012A60]">
-                    <Image
-                      src="/images/logos/its-fitness-program-emblem.webp"
-                      alt="ITS"
-                      width={16}
-                      height={16}
-                      className="w-3.5 h-3.5 object-contain"
-                    />
-                  </div>
-                  <div className="text-xs font-semibold text-slate-900">
-                    ITS Integrated Fitness
-                  </div>
-                </DropdownMenuItem>
-                <DropdownMenuItem className="gap-2 p-2 cursor-pointer rounded-md hover:bg-slate-50">
-                  <div className="flex size-6 items-center justify-center rounded-md border bg-[#FF5A1F] text-white font-bold text-[9px]">
-                    OTS
-                  </div>
-                  <div className="text-xs font-semibold text-slate-900">
-                    Olympus Training System
-                  </div>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SidebarMenuItem>
-        </SidebarMenu>
+          {/* Tampilan saat Sidebar Expanded (Logo Resmi ITS Integrated Fitness Program) */}
+          <div className="flex items-center group-data-[collapsible=icon]:hidden">
+            <Image
+              src="/images/logos/its-fitness-program-logo.webp"
+              alt="ITS Integrated Fitness Program"
+              width={200}
+              height={62}
+              className="h-10 w-auto object-contain drop-shadow-xs"
+              priority
+            />
+          </div>
+        </Link>
       </SidebarHeader>
 
       {/* ===================================================================== */}
