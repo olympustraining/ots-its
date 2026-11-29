@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { UserRole } from "@/lib/auth/session";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -17,13 +15,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { UserDropdownMenu } from "@/components/dashboard/UserDropdownMenu";
 import { CommandMenu } from "@/components/dashboard/CommandMenu";
-import { DASHBOARD_NAV_ITEMS } from "@/components/dashboard/navigation-config";
 import {
-  ChevronRight,
-  Home,
   Bell,
   CheckCheck,
   Clock,
+  Settings,
+  Sun,
 } from "lucide-react";
 
 interface DashboardNavbarProps {
@@ -41,80 +38,42 @@ export function DashboardNavbar({
   phone,
   email,
 }: DashboardNavbarProps) {
-  const pathname = usePathname();
-
-  // Cari judul halaman aktif berdasarkan URL
-  const currentItem = DASHBOARD_NAV_ITEMS.find((item) => {
-    if (item.href === "/dashboard") {
-      return pathname === "/dashboard";
-    }
-    return pathname.startsWith(item.href);
-  });
-
-  const currentPageTitle = currentItem?.title || "Dashboard";
-
   return (
-    <header className="sticky top-0 z-20 h-14 w-full bg-white border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none">
+    <header className="sticky top-0 z-20 h-14 w-full bg-white border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-3 select-none">
       {/* ===================================================================== */}
-      {/* 1. LEFT: OFFICIAL SHADCN SIDEBAR TRIGGER & BREADCRUMBS                */}
+      {/* 1. LEFT: SIDEBAR TRIGGER & GLOBAL SEARCH BAR (PERSIS SCREENSHOT)      */}
       {/* ===================================================================== */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        {/* Official shadcn Sidebar Trigger (Desktop & Mobile) */}
+      <div className="flex items-center gap-3 min-w-0">
         <SidebarTrigger className="text-slate-600 hover:text-[#012A60] hover:bg-slate-100 transition-colors -ml-1" />
-
-        <Separator orientation="vertical" className="h-4 bg-slate-200" />
-
-        {/* Dynamic Breadcrumbs */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-slate-500 font-medium"
-        >
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-1 text-slate-400 hover:text-[#012A60] transition-colors"
-          >
-            <Home className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">OTS-ITS</span>
-          </Link>
-
-          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-
-          <span className="text-[#012A60] font-semibold truncate max-w-[120px] sm:max-w-xs">
-            {currentPageTitle}
-          </span>
-        </nav>
+        <CommandMenu role={role} />
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. RIGHT: SEARCH (CMD+K), NOTIFIKASI, & PROFIL                         */}
+      {/* 2. RIGHT: ACTION ICONS (NOTIF, THEME, SETTINGS) & AVATAR PROFILE      */}
       {/* ===================================================================== */}
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-        {/* A. SEARCH BAR RESPONSIF DENGAN SHADCN COMMAND & CMD+K */}
-        <CommandMenu role={role} />
-
-        {/* B. NOTIFIKASI DROPDOWN */}
+      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Notifikasi Bell dengan Red Status Dot */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
               aria-label="Notifikasi Sistem"
-              className="relative p-2 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-[#012A60]/20 shrink-0"
+              className="relative p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
             >
               <Bell className="w-4 h-4" />
-              {/* Notif Indicator Badge */}
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF5A1F] ring-2 ring-white animate-pulse" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse" />
             </button>
           </DropdownMenuTrigger>
 
           <DropdownMenuContent
             align="end"
-            className="w-80 bg-white border border-slate-200/80 shadow-lg rounded-md p-1.5"
+            className="w-80 bg-white border border-slate-200/80 shadow-lg rounded-lg p-1.5"
           >
             <DropdownMenuLabel className="p-2 pb-1.5 flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900">Notifikasi</span>
               <Badge
                 variant="secondary"
-                className="text-[9px] px-1.5 py-0 h-4 bg-orange-100 text-[#FF5A1F] font-bold"
+                className="text-[9px] px-1.5 py-0 h-4 bg-rose-50 text-rose-600 font-bold border-rose-200"
               >
                 3 Baru
               </Badge>
@@ -130,7 +89,7 @@ export function DashboardNavbar({
                     Presensi Member Terverifikasi
                   </p>
                   <p className="text-[10px] text-slate-500 truncate mt-0.5">
-                    Dimas Pratama (OTS-1193D5F6) &bull; Check-in Gym
+                    Dimas Pratama &bull; Check-in FoundFit
                   </p>
                   <div className="flex items-center gap-1 text-[9px] text-slate-400 mt-1">
                     <Clock className="w-2.5 h-2.5" />
@@ -154,22 +113,6 @@ export function DashboardNavbar({
                   </div>
                 </div>
               </DropdownMenuItem>
-
-              <DropdownMenuItem className="p-2 rounded-md hover:bg-slate-50 cursor-pointer flex items-start gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-slate-800 leading-tight">
-                    Jadwal FoundFit Siap Dimulai
-                  </p>
-                  <p className="text-[10px] text-slate-500 truncate mt-0.5">
-                    Pukul 08:00 WIB di Area Strength Olympus
-                  </p>
-                  <div className="flex items-center gap-1 text-[9px] text-slate-400 mt-1">
-                    <Clock className="w-2.5 h-2.5" />
-                    <span>1 jam lalu</span>
-                  </div>
-                </div>
-              </DropdownMenuItem>
             </DropdownMenuGroup>
 
             <DropdownMenuSeparator className="bg-slate-100 my-1" />
@@ -186,7 +129,27 @@ export function DashboardNavbar({
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* C. USER PROFILE DROPDOWN */}
+        {/* Mode Terang Indicator Icon */}
+        <button
+          type="button"
+          aria-label="Mode Terang Aktif"
+          title="Mode Terang Aktif"
+          className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
+        >
+          <Sun className="w-4 h-4 text-amber-500" />
+        </button>
+
+        {/* Settings Quick Icon */}
+        <Link
+          href="/dashboard/settings"
+          aria-label="Pengaturan"
+          title="Pengaturan Sistem"
+          className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
+        >
+          <Settings className="w-4 h-4" />
+        </Link>
+
+        {/* User Profile Dropdown Button */}
         <UserDropdownMenu
           name={userName}
           username={username}
