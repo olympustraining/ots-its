@@ -182,7 +182,7 @@ export function AppSidebar({ role, userName, username, email }: AppSidebarProps)
   const navItems = isSuperadmin ? superadminNavItems : coachNavItems;
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" className="border-r border-slate-200/80 bg-white">
       {/* ===================================================================== */}
       {/* 1. SIDEBAR HEADER: TEAM / WORKSPACE SWITCHER (PERSIS SHADCN UI)       */}
       {/* ===================================================================== */}

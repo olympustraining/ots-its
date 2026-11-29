@@ -54,7 +54,7 @@ export function DashboardNavbar({
   const currentPageTitle = currentItem?.title || "Dashboard";
 
   return (
-    <header className="sticky top-0 z-20 h-14 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none">
+    <header className="sticky top-0 z-20 h-14 w-full bg-white border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none">
       {/* ===================================================================== */}
       {/* 1. LEFT: OFFICIAL SHADCN SIDEBAR TRIGGER & BREADCRUMBS                */}
       {/* ===================================================================== */}

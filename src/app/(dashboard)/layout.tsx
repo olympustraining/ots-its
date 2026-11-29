@@ -36,7 +36,7 @@ export default async function DashboardLayout({
         username={username}
         email={email}
       />
-      <SidebarInset className="flex flex-1 flex-col min-w-0 bg-[#F8FAFC]">
+      <SidebarInset className="flex flex-1 flex-col min-w-0 bg-white">
         <DashboardNavbar
           role={role}
           userName={namaLengkap}

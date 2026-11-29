@@ -26,7 +26,7 @@ export default async function MemberLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col text-slate-900 antialiased selection:bg-[#012A60] selection:text-white pb-16 md:pb-8">
+    <div className="min-h-screen bg-white flex flex-col text-slate-900 antialiased selection:bg-[#012A60] selection:text-white pb-16 md:pb-8">
       {/* Top Navbar Member */}
       <MemberNavbar
         name={session.namaLengkap}
