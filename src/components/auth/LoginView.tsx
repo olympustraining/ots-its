@@ -1,30 +1,15 @@
-import Image from "next/image";
 import { LoginForm } from "@/components/forms/LoginForm";
 import { DualBrandLogo } from "@/components/brand/DualBrandLogo";
+import { LoginHeroCarousel } from "@/components/auth/LoginHeroCarousel";
 
 export function LoginView() {
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-white selection:bg-brand-navy selection:text-white">
       
       {/* ========================================================================= */}
-      {/* 1. ATHLETE BACKGROUND (z-0: Pastikan selalu di atas bg-white)             */}
+      {/* 1. ATHLETE BACKGROUND SLIDESHOW (Rotasi otomatis setiap 3 detik)           */}
       {/* ========================================================================= */}
-      <div className="absolute inset-y-0 left-0 w-full md:w-3/5 lg:w-1/2 xl:w-7/12 z-0 select-none overflow-hidden pointer-events-none">
-        <Image
-          src="/images/hero/hero-male.webp"
-          alt="Athlete ITS Integrated Fitness Program"
-          fill
-          priority
-          className="object-cover object-top filter brightness-[1.0] contrast-[1.02]"
-          sizes="(min-width: 1024px) 50vw, (min-width: 768px) 60vw, 100vw"
-        />
-
-        {/* Mobile Fade: Memudar di 35% terbawah agar teks form mobile terbaca jelas */}
-        <div className="md:hidden absolute inset-0 bg-gradient-to-t from-white via-white/95 via-35% to-transparent" />
-
-        {/* Desktop & Tablet Fade: Memudar halus ke arah kanan (area formulir) */}
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-white/30 via-50% to-white" />
-      </div>
+      <LoginHeroCarousel intervalMs={3000} />
 
       {/* ========================================================================= */}
       {/* 2. TOP HEADER: MINIMALIST LOGOS (z-10 di atas background)                  */}
