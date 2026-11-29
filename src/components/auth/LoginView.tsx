@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { LoginForm } from "@/components/forms/LoginForm";
 import { DualBrandLogo } from "@/components/brand/DualBrandLogo";
 import { LoginHeroCarousel } from "@/components/auth/LoginHeroCarousel";
@@ -31,14 +32,22 @@ export function LoginView() {
         
         <div className="w-full max-w-md space-y-3">
           
-          {/* Welcome Headline dengan nama resmi: ITS Integrated Fitness Program */}
-          <div className="space-y-0.5">
-            <p className="text-xs font-medium text-slate-500">
+          {/* Welcome Headline dengan Logo Resmi: ITS Integrated Fitness Program */}
+          <div className="space-y-1.5 text-left">
+            <p className="text-xs font-semibold text-slate-500">
               Selamat datang di
             </p>
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#012A60] leading-snug">
-              ITS Integrated Fitness Program
-            </h1>
+            <h1 className="sr-only">ITS Integrated Fitness Program</h1>
+            <div className="relative pt-0.5 pb-1">
+              <Image
+                src="/images/logos/its-fitness-program-logo.webp"
+                alt="Logo Resmi ITS Integrated Fitness Program"
+                width={330}
+                height={110}
+                priority
+                className="w-auto h-12 sm:h-14 md:h-16 object-contain drop-shadow-xs"
+              />
+            </div>
             <p className="text-xs text-slate-600 leading-normal">
               Program kebugaran terintegrasi berbasis sains olahraga.
             </p>
