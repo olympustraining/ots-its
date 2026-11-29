@@ -51,7 +51,7 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
       <SidebarHeader className="p-3.5 pb-3 border-b border-slate-100">
         <Link
           href="/dashboard"
-          className="flex items-center px-1 py-1 rounded-xl transition-opacity hover:opacity-95"
+          className="flex items-center px-1 py-1 rounded-md transition-opacity hover:opacity-95"
         >
           {/* Tampilan saat Sidebar Collapsed (Ikon/Emblem Atletik Dinamis) */}
           <div className="hidden group-data-[collapsible=icon]:flex items-center justify-center w-full py-0.5">
@@ -161,7 +161,7 @@ export function AppSidebar({ role, userName, username }: AppSidebarProps) {
       {/* 3. SIDEBAR FOOTER: USER CARD & LOGOUT SHADCN                          */}
       {/* ===================================================================== */}
       <SidebarFooter className="p-3 border-t border-slate-100">
-        <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50/90 border border-slate-200/70 group-data-[collapsible=icon]:p-1 group-data-[collapsible=icon]:justify-center">
+        <div className="flex items-center justify-between p-2 rounded-md bg-slate-50/90 border border-slate-200/70 group-data-[collapsible=icon]:p-1 group-data-[collapsible=icon]:justify-center">
           <div className="flex items-center gap-2.5 min-w-0">
             <Avatar className="h-8 w-8 shrink-0 border border-slate-200 bg-[#012A60] text-white">
               <AvatarFallback className="bg-[#012A60] text-white text-xs font-bold">

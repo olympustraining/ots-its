@@ -120,7 +120,7 @@ export function DashboardNavbar({
 
           <DropdownMenuContent
             align="end"
-            className="w-80 bg-white border border-slate-200/80 shadow-lg rounded-xl p-1.5"
+            className="w-80 bg-white border border-slate-200/80 shadow-lg rounded-md p-1.5"
           >
             <DropdownMenuLabel className="p-2 pb-1.5 flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900">Notifikasi</span>

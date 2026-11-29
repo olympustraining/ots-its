@@ -23,7 +23,7 @@ Sistem dirancang dengan estetika **"High-Performance Sport Science Hub"**:
 | `accent` / `brand.orange` | `#FF5A1F` (`16 100% 56%`) | **Aksen Vitalitas (Olympus Flame Orange)**. Digunakan untuk CTA khusus, badge aktif, indikator denyut nadi, dan skor kesiapan. |
 | `brand.cyan` | `#00A3E0` | **Aksen Sekunder (ITS Cyan)**. Digunakan untuk batas aktif (*active border*), tren grafik positif, dan sorotan metrik. |
 | `background` | `#F8FAFC` (`210 20% 98%`) | Latar belakang kanvas utama aplikasi. |
-| `card` | `#FFFFFF` (`0 0% 100%`) | Permukaan kartu dengan border halus `border-slate-200/80` dan radius sudut `rounded-xl` / `rounded-2xl`. |
+| `card` | `#FFFFFF` (`0 0% 100%`) | Permukaan kartu dengan border halus `border-slate-200/80` dan radius sudut seragam `rounded-md`. |
 
 ### B. Tri-Pillar Program Color System
 Setiap program kebugaran memiliki token warna fungsional:
@@ -63,13 +63,13 @@ className="bg-emerald-50 text-emerald-800 border-emerald-200" // atau text-progr
 
 ## 4. Standar Komponen & Anatomi Kartu
 
-- **Radius Sudut (*Border Radius*)**:
-  - Kartu Standar: `rounded-xl` (`0.75rem`).
-  - Kartu Hero / Ringkasan Skor Kesiapan: `rounded-2xl` (`1rem`).
-  - Tombol & Input: `rounded-lg` (`0.5rem`).
+- **Radius Sudut (*Border Radius*) — Standar Mutlak `rounded-md`**:
+  - **Aturan Baku**: Seluruh komponen antarmuka (**Kartu, Dialog/Modal, Tombol, Form Input, Dropdown, Navigasi, Badge, Avatar**) **WAJIB menggunakan `rounded-md`** (`0.375rem` / `6px`).
+  - **Dilarang**: Dilarang keras menggunakan `rounded-xl`, `rounded-2xl`, atau `rounded-3xl` yang membulat berlebihan.
+  - **Filosofi Visual**: Desain OTS-ITS menganut estetika laboratorium sains olahraga berperforma tinggi (*high-performance sport science*) yang presisi, tegas, modern, dan terstruktur rapi (*clean-cut and sharp*).
 - **Elevasi & Border**:
   - Hindari drop-shadow hitam pekat yang berlebihan.
-  - Gunakan `shadow-sm hover:shadow-md transition-shadow` dikombinasikan dengan `border border-slate-200/80`.
+  - Gunakan `shadow-xs` atau `shadow-sm hover:shadow-md transition-shadow` dikombinasikan dengan `border border-slate-200/80`.
 - **Komponen Khas Sport Science**:
   - **Readiness Score Ring**: Lingkaran skor kesiapan (skala 0–100%) dengan badge predikat (*Baik, Cukup, Waspada*).
   - **Daily Wellness Sliders**: Slider 1–7 untuk *Fatigue*, *Stress*, *Motivation*, dan *Soreness*.

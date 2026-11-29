@@ -50,7 +50,7 @@ export function LoginForm() {
     <div className="w-full space-y-2.5">
       <form onSubmit={handleSubmit} className="space-y-2.5">
         {errorMessage && (
-          <div className="flex items-start gap-2.5 p-2.5 text-xs rounded-xl bg-rose-50 border border-rose-200 text-rose-700 animate-in fade-in">
+          <div className="flex items-start gap-2.5 p-2.5 text-xs rounded-md bg-rose-50 border border-rose-200 text-rose-700 animate-in fade-in">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
             <span className="font-medium text-xs leading-snug">{errorMessage}</span>
           </div>
@@ -71,7 +71,7 @@ export function LoginForm() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="081234567890 atau username"
-              className="w-full pl-9 pr-3.5 py-2.5 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
+              className="w-full pl-9 pr-3.5 py-2.5 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-md text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
             />
           </div>
         </div>
@@ -100,7 +100,7 @@ export function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Masukkan kata sandi"
-              className="w-full pl-9 pr-9 py-2.5 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
+              className="w-full pl-9 pr-9 py-2.5 bg-white/95 hover:bg-white focus:bg-white border border-slate-300 focus:border-brand-navy rounded-md text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all shadow-xs"
             />
             <button
               type="button"
@@ -130,7 +130,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#012A60] hover:bg-[#003B73] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs hover:shadow active:scale-[0.99] mt-1 group"
+          className="w-full py-2.5 px-4 rounded-md bg-[#012A60] hover:bg-[#003B73] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs hover:shadow active:scale-[0.99] mt-1 group"
         >
           {loading ? (
             <>
@@ -161,7 +161,7 @@ export function LoginForm() {
       {/* Modal Bantuan */}
       {showHelpModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full border border-slate-200 shadow-2xl space-y-4 text-slate-900">
+          <div className="bg-white rounded-md p-6 max-w-sm w-full border border-slate-200 shadow-2xl space-y-4 text-slate-900">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2 font-bold text-sm text-brand-navy">
                 <HelpCircle className="w-4 h-4 text-brand-navy" />
@@ -180,7 +180,7 @@ export function LoginForm() {
               <p>
                 Sistem keanggotaan <strong>ITS Integrated Fitness Program</strong> terhubung langsung dengan sistem keolahragaan kampus.
               </p>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div className="p-3 rounded-md bg-slate-50 border border-slate-200 space-y-1">
                 <p className="font-bold text-slate-900">Layanan Front Desk & Coach:</p>
                 <p>📍 Gedung ITS Fitness Center, Kampus Sukolilo Surabaya</p>
                 <p>📞 WhatsApp Admin: <strong>0812-3456-7890</strong></p>
@@ -191,7 +191,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => setShowHelpModal(false)}
-              className="w-full py-2.5 rounded-xl bg-[#012A60] hover:bg-[#003B73] text-white text-xs font-semibold transition-all"
+              className="w-full py-2.5 rounded-md bg-[#012A60] hover:bg-[#003B73] text-white text-xs font-semibold transition-all"
             >
               Mengerti & Tutup
             </button>

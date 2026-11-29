@@ -118,7 +118,7 @@ export function DashboardSidebar({
       {/* 3. FOOTER USER PROFILE & LOGOUT                                       */}
       {/* ===================================================================== */}
       <div className="p-3 border-t border-slate-100 space-y-2">
-        <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50/80 border border-slate-200/60">
+        <div className="flex items-center justify-between p-2 rounded-md bg-slate-50/80 border border-slate-200/60">
           <div className="flex items-center gap-2.5 min-w-0">
             <Avatar className="h-8 w-8 shrink-0 border border-slate-200 bg-[#012A60] text-white">
               <AvatarFallback className="bg-[#012A60] text-white text-xs font-bold">

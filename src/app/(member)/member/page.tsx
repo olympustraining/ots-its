@@ -83,7 +83,7 @@ export default async function MemberPage() {
       {/* 2. DIGITAL MEMBER PASS (VIRTUAL MEMBERSHIP CARD & QR PASS)            */}
       {/* ===================================================================== */}
       <div id="qr-pass" className="scroll-mt-20">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#012A60] via-[#003B73] to-[#0A1D37] text-white p-5 sm:p-6 shadow-xl border border-sky-900/40">
+        <div className="relative overflow-hidden rounded-md bg-gradient-to-br from-[#012A60] via-[#003B73] to-[#0A1D37] text-white p-5 sm:p-6 shadow-xl border border-sky-900/40">
           {/* Subtle Ambient Watermark */}
           <div className="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
             <Image
@@ -99,7 +99,7 @@ export default async function MemberPage() {
             {/* Card Header: Logos & Badge */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/10 backdrop-blur-md p-1 border border-white/20 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-md bg-white/10 backdrop-blur-md p-1 border border-white/20 flex items-center justify-center">
                   <Image
                     src="/images/logos/its-logo-sm.webp"
                     alt="Logo ITS"
@@ -108,7 +108,7 @@ export default async function MemberPage() {
                     className="object-contain"
                   />
                 </div>
-                <div className="w-8 h-8 rounded-lg bg-white/10 backdrop-blur-md p-1 border border-white/20 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-md bg-white/10 backdrop-blur-md p-1 border border-white/20 flex items-center justify-center">
                   <Image
                     src="/images/logos/olympus-logo-blue-sm.webp"
                     alt="Logo Olympus"
@@ -147,8 +147,8 @@ export default async function MemberPage() {
               </div>
 
               {/* QR Code Container */}
-              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md p-2.5 rounded-xl border border-white/20 shrink-0">
-                <div className="w-16 h-16 bg-white rounded-lg p-1.5 flex items-center justify-center shadow-inner">
+              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md p-2.5 rounded-md border border-white/20 shrink-0">
+                <div className="w-16 h-16 bg-white rounded-md p-1.5 flex items-center justify-center shadow-inner">
                   <QrCode className="w-full h-full text-[#012A60]" />
                 </div>
                 <div className="text-left text-[10px] text-sky-100 max-w-[120px]">

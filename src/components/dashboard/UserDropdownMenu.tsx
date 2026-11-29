@@ -70,7 +70,7 @@ export function UserDropdownMenu({
 
       <DropdownMenuContent
         align="end"
-        className="w-64 bg-white border border-slate-200/80 shadow-lg rounded-xl p-1.5"
+        className="w-64 bg-white border border-slate-200/80 shadow-lg rounded-md p-1.5"
       >
         <DropdownMenuLabel className="font-normal p-2 pb-1.5">
           <div className="flex flex-col space-y-1">
